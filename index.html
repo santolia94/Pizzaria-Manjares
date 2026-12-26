@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pizzaria Manjares</title>
+<style>
+:root{--c:#c62828;--c2:#8e1414;--bg:#fff8f2;--card:#fff;--ink:#2b1a12;--mut:#7a6558;--line:#f0ddd0}
+body[data-theme=azul]{--c:#1565c0;--c2:#0d3f7a;--bg:#f2f7ff;--line:#d5e5f7}
+body[data-theme=laranja]{--c:#ef6c00;--c2:#b34e00;--bg:#fff6ec;--line:#f7e0c4}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer}input,select,textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+label{font-size:.85rem;color:var(--mut);display:block;margin:10px 0 4px}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 110px}
+.logo{width:132px;height:132px;border-radius:50%;object-fit:cover;display:block;margin:18px auto 10px;border:4px solid var(--c);background:var(--c)}
+.logo-ph{display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.4rem;font-weight:800}
+h1{text-align:center;margin:4px 0;font-size:1.7rem}.center{text-align:center}.mut{color:var(--mut)}
+.open{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:.85rem}
+.open.on{background:#e3f5e3;color:#176b17}.open.off{background:#fde3e3;color:#9c1c1c}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.opt b{font-size:1.2rem;display:block}.opt span{color:var(--mut)}.opt .ic{font-size:1.9rem}
+.themes{display:flex;gap:12px;justify-content:center;margin:18px 0}
+.themes button{width:44px;height:44px;border-radius:50%;border:3px solid transparent}
+.themes button.sel{border-color:var(--ink)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.top .logo{width:56px;height:56px;margin:0;border-width:3px;font-size:1.1rem}
+.top h2{margin:0}.back{background:none;border:0;color:var(--c);font-weight:700;padding:6px 0}
+.adm-link{margin-left:auto;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--mut)}
+.cat{margin:22px 0 8px;color:var(--c2)}
+.item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;align-items:center}
+.item img{width:72px;height:72px;border-radius:12px;object-fit:cover;background:var(--line)}
+.item .ph{width:72px;height:72px;border-radius:12px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex:none}
+.item b{display:block}.price{color:var(--c);font-weight:800}.old{text-decoration:line-through;color:var(--mut);font-weight:400;font-size:.85rem}
+.badge{background:var(--c);color:#fff;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:700}
+.add{margin-left:auto;background:var(--c);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;flex:none}
+.bagbar{position:fixed;left:12px;right:12px;bottom:12px;max-width:736px;margin:auto;background:var(--c);color:#fff;border:0;border-radius:16px;padding:16px;font-weight:800;display:flex;justify-content:space-between;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:20}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:30}
+.sheet.open{display:block}
+.panel{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:20px;max-width:760px;margin:auto}
+@media(min-width:700px){.panel{bottom:auto;top:4vh;border-radius:22px}}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.chip{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px}
+.chip.sel{border-color:var(--c);background:var(--bg);font-weight:700}
+.primary{background:var(--c);color:#fff;border:0;border-radius:14px;padding:14px;width:100%;font-weight:800;margin-top:14px}
+.ghost{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;width:100%;margin-top:10px}
+.del{background:#fde3e3;color:#9c1c1c;border:0;border-radius:10px;padding:8px 12px;font-weight:700;flex:none}
+.qty{display:flex;align-items:center;gap:12px}.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.2rem}
+.check{display:flex;gap:10px;align-items:center;padding:8px 0}.check input{width:auto}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden}
+summary{padding:16px;font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary::after{content:"▸";color:var(--c)}
+details[open] summary::after{content:"▾"}
+.det{padding:0 16px 16px}.mini{font-size:.85rem;color:var(--mut)}
+.listrow{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.listrow .grow{flex:1}.iconbtn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+footer{text-align:center;color:var(--mut);white-space:pre-line;padding:26px 10px 10px;font-size:.9rem}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;background:#222;color:#fff;padding:10px 18px;border-radius:999px;display:none;z-index:50}
+.search{margin:10px 0}
+</style></head><body>
+<div class="wrap" id="app"><p class="center mut">Carregando…</p></div>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=c=>"R$ "+(c/100).toFixed(2).replace(".",",");
+function cents(v){const n=parseFloat(String(v??"").replace(/\./g,"").replace(",","."));return isNaN(n)?null:Math.round(n*100);}
+function reais(c){return c==null?"":(c/100).toFixed(2).replace(".",",");}
+let D=null,view="home",bag=[],theme=localStorage.getItem("manjares-theme")||"vermelho";
+document.body.dataset.theme=theme;
+async function api(path,body){const r=await fetch(path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:undefined);
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Erro. Tente de novo.");return j;}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600);}
+function logoHtml(cls){const s=D.settings;
+ return s.logo?`<img class="logo ${cls||""}" src="${s.logo}" alt="Logomarca">`
+ :`<div class="logo logo-ph ${cls||""}">PM</div>`;}
+function openBadge(){return `<span class="open ${D.settings.isOpen?"on":"off"}">${D.settings.isOpen?"Aberto agora":"Fechado agora"}</span>`;}
+function header(title){return `<button class="back" onclick="go('home')">‹ Voltar</button>
+ <div class="top">${logoHtml()}<div><h2>${esc(title)}</h2><div class="mini">${esc(D.settings.name)} · ${esc(D.settings.hours)}</div>
+ <div class="mini">Entrega Floriano ${money(D.settings.feeFloriano)} · Barão de Grajaú ${money(D.settings.feeBarao)}</div>${openBadge()}</div>
+ <button class="adm-link" onclick="go('adm')">ADM</button></div>`;}
+function footer(){return `<footer>${esc(D.settings.footerText)}</footer>`;}
+function bagBar(){if(!bag.length)return"";
+ const n=bag.reduce((a,i)=>a+i.qty,0),t=bag.reduce((a,i)=>a+i.unit*i.qty,0);
+ return `<button class="bagbar" onclick="openBag()"><span>🛍️ Ver meu pedido (${n})</span><span>${money(t)}</span></button>`;}
+function render(){
+ const app=$("#app");document.title=D.settings.name;
+ if(view==="home"){
+  const s=D.settings;
+  app.innerHTML=`${logoHtml()}<h1>${esc(s.name)}</h1>
+  <p class="center mut">${esc(s.hours)}<br>Entrega em Floriano-PI (${money(s.feeFloriano)}) e Barão de Grajaú-MA (${money(s.feeBarao)})</p>
+  <p class="center">${openBadge()}</p>
+  ${s.notice?`<p class="center"><b>${esc(s.notice)}</b></p>`:""}
+  <button class="opt" onclick="go('cardapio')"><span class="ic">🍕</span><span><b>Cardápio</b><span>Faça seu pedido</span></span></button>
+  <button class="opt" onclick="go('novidades')"><span class="ic">✨</span><span><b>Novidades</b><span>Conheça as novidades da nossa pizzaria</span></span></button>
+  <button class="opt" onclick="go('promocoes')"><span class="ic">🏷️</span><span><b>Promoções</b><span>Preços especiais pra você</span></span></button>
+  <button class="opt" onclick="go('combos')"><span class="ic">🎁</span><span><b>Combos</b><span>Mais sabor por menos</span></span></button>
+  <p class="center mut">Tema do cardápio</p>
+  <div class="themes">${[["vermelho","#c62828"],["azul","#1565c0"],["laranja","#ef6c00"]].map(([t,c])=>
+   `<button aria-label="Tema ${t}" class="${theme===t?"sel":""}" style="background:${c}" onclick="setTheme('${t}')"></button>`).join("")}</div>
+  <p class="center"><button class="adm-link" onclick="go('adm')">Painel ADM</button></p>${footer()}${bagBar()}`;
+ }else if(view==="cardapio")renderMenu(false);
+ else if(view==="promocoes")renderMenu(true);
+ else if(view==="novidades"){
+  const list=D.novidades.filter(n=>n.available);
+  app.innerHTML=header("Novidades")+(D.settings.novidadesText?`<p>${esc(D.settings.novidadesText)}</p>`:"")+
+   (list.length?list.map(n=>`<div class="item"><div><b>${esc(n.title)}</b><span class="mut">${esc(n.text)}</span></div></div>`).join("")
+   :`<p class="center mut">Em breve tem novidade por aqui. 👀</p>`)+footer()+bagBar();
+ }else if(view==="combos"){
+  const list=D.combos.filter(c=>c.available);
+  app.innerHTML=header("Combos")+(list.length?list.map(c=>`<div class="item">
+   ${c.photo?`<img src="${c.photo}" alt="">`:`<div class="ph">🎁</div>`}
+   <div><b>${esc(c.name)}</b><span class="mut">${esc(c.description)}</span><br><span class="price">${money(c.price)}</span></div>
+   <button class="add" onclick="addCombo(${c.id})">Adicionar</button></div>`).join("")
+   :`<p class="center mut">Em breve tem combo por aqui. 👀</p>`)+footer()+bagBar();
+ }else if(view==="adm")renderAdm();
+ window.scrollTo(0,0);
+}
+function priceLabel(it){
+ if(it.kind==="single"){const p=it.promoSingle??it.priceSingle;
+  return (it.promoSingle!=null?`<span class="old">${money(it.priceSingle)}</span> `:"")+money(p);}
+ const parts=[["P",it.promoP??it.priceP],["M",it.promoM??it.priceM],["G",it.promoG??it.priceG]].filter(x=>x[1]!=null);
+ return parts.map(x=>x[0]+" "+money(x[1])).join(" · ");
+}
+function isPromo(it){return it.promoP!=null||it.promoM!=null||it.promoG!=null||it.promoSingle!=null;}
+function renderMenu(onlyPromo){
+ let items=D.items.filter(i=>i.available&&(!onlyPromo||isPromo(i)));
+ const q=($("#search")?.value||"").toLowerCase();
+ const cats=[...new Set(items.map(i=>i.category))];
+ $("#app").innerHTML=header(onlyPromo?"Promoções":"Cardápio")+
+  (onlyPromo?"":`<input class="search" id="search" placeholder="Buscar sabor…" value="${esc(q)}" oninput="renderMenu(false);const s=$('#search');s.focus();s.setSelectionRange(s.value.length,s.value.length)">`)+
+  (items.length?cats.map(cat=>`<h3 class="cat">${esc(cat)}</h3>`+items.filter(i=>i.category===cat&&i.name.toLowerCase().includes(q)).map(it=>`
+   <div class="item">${it.photo?`<img src="${it.photo}" alt="">`:`<div class="ph">🍕</div>`}
+   <div><b>${esc(it.name)} ${isPromo(it)?'<span class="badge">PROMOÇÃO</span>':""}</b>
+   <span class="mut">${esc(it.description)}</span><br><span class="price">${priceLabel(it)}</span></div>
+   <button class="add" onclick="openItem(${it.id})">Adicionar</button></div>`).join("")).join("")
+  :`<p class="center mut">${onlyPromo?"Nenhuma promoção ativa no momento.":"Nada por aqui ainda."}</p>`)+footer()+bagBar();
+}
+function go(v){view=v;render();}
+function setTheme(t){theme=t;document.body.dataset.theme=t;localStorage.setItem("manjares-theme",t);render();}
+let cur=null,curSize="M",curQty=1;
+function openItem(id){cur=D.items.find(i=>i.id===id);curSize=cur.kind==="pizza"?"M":null;curQty=1;drawItem();}
+function sizePrice(it,size){const map={P:[it.promoP,it.priceP],M:[it.promoM,it.priceM],G:[it.promoG,it.priceG]};
+ if(it.kind==="single")return it.promoSingle??it.priceSingle;const[a,b]=map[size];return a??b;}
+function drawItem(){
+ const it=cur,extras=D.extras.filter(e=>e.available);
+ $("#panel").innerHTML=`<h2>${esc(it.name)}</h2><p class="mut">${esc(it.description)}</p>
+ ${it.kind==="pizza"?`<label>Tamanho</label><div class="row">${["P","M","G"].map(s=>
+  `<button class="chip ${curSize===s?"sel":""}" onclick="curSize='${s}';drawItem()">${s}<br>${money(sizePrice(it,s))}</button>`).join("")}</div>`:""}
+ ${it.allowBorda?`<div class="check"><input type="checkbox" id="borda" onchange="drawTotal()"><span>Borda recheada (+${money(D.settings.bordaPrice)})</span></div>`:""}
+ ${it.allowExtras&&extras.length?`<label>Adicionais</label>`+extras.map(e=>
+  `<div class="check"><input type="checkbox" class="extra" value="${e.id}" onchange="drawTotal()"><span>${esc(e.name)} (+${money(e.price)})</span></div>`).join(""):""}
+ <label>Observação</label><input id="obs" placeholder="Ex.: sem cebola">
+ <label>Quantidade</label><div class="qty"><button onclick="curQty=Math.max(1,curQty-1);drawItem()">−</button><b>${curQty}</b>
+ <button onclick="curQty++;drawItem()">+</button></div>
+ <button class="primary" id="addbtn" onclick="confirmItem()"></button>
+ <button class="ghost" onclick="closeSheet()">Voltar</button>`;
+ $("#sheet").classList.add("open");drawTotal();
+}
+function itemUnit(){let u=sizePrice(cur,curSize);
+ if($("#borda")?.checked)u+=D.settings.bordaPrice;
+ document.querySelectorAll(".extra:checked").forEach(c=>{const e=D.extras.find(x=>x.id==c.value);if(e)u+=e.price;});
+ return u;}
+function drawTotal(){const b=$("#addbtn");if(b)b.textContent=`Adicionar ao pedido · ${money(itemUnit()*curQty)}`;}
+function confirmItem(){
+ const extras=[...document.querySelectorAll(".extra:checked")].map(c=>D.extras.find(x=>x.id==c.value).name);
+ const parts=[cur.name+(curSize?" "+curSize:"")];
+ if($("#borda")?.checked)parts.push("borda recheada");
+ if(extras.length)parts.push("adicionais: "+extras.join(", "));
+ const obs=$("#obs").value.trim();if(obs)parts.push("obs: "+obs);
+ bag.push({label:parts.join(" · "),unit:itemUnit(),qty:curQty});
+ closeSheet();toast(cur.name+" adicionado ao pedido");render();
+}
+function addCombo(id){const c=D.combos.find(x=>x.id===id);
+ bag.push({label:"Combo "+c.name,unit:c.price,qty:1});toast(c.name+" adicionado ao pedido");render();}
+function closeSheet(){$("#sheet").classList.remove("open");}
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet();});
+function openBag(){
+ const sub=bag.reduce((a,i)=>a+i.unit*i.qty,0);
+ $("#panel").innerHTML=`<h2>🛍️ Seu pedido</h2>
+ ${bag.map((i,idx)=>`<div class="listrow"><div class="grow"><b>${i.qty}× ${esc(i.label)}</b><br><span class="price">${money(i.unit*i.qty)}</span></div>
+ <button class="del" onclick="bag.splice(${idx},1);if(bag.length)openBag();else{closeSheet();render();}">Excluir</button></div>`).join("")}
+ <label>Seu nome</label><input id="cname">
+ <label>Entrega</label><div class="row">
+  <button class="chip sel" id="cityF" onclick="setCity('Floriano')">Floriano · ${money(D.settings.feeFloriano)}</button>
+  <button class="chip" id="cityB" onclick="setCity('Barão de Grajaú')">Barão de Grajaú · ${money(D.settings.feeBarao)}</button></div>
+ <label>Endereço</label><input id="caddr" placeholder="Rua, número, bairro">
+ <label>Pagamento</label><select id="cpay"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select>
+ <p>Subtotal <b>${money(sub)}</b> · Entrega <b id="fee"></b> · Total <b class="price" id="total"></b></p>
+ <button class="primary" onclick="checkout()">Finalizar pelo WhatsApp</button>
+ <button class="ghost" onclick="closeSheet()">Continuar pedindo</button>`;
+ $("#sheet").classList.add("open");setCity(window._city||"Floriano");
+}
+function setCity(c){window._city=c;
+ $("#cityF").classList.toggle("sel",c==="Floriano");$("#cityB").classList.toggle("sel",c!=="Floriano");
+ const fee=c==="Floriano"?D.settings.feeFloriano:D.settings.feeBarao;
+ const sub=bag.reduce((a,i)=>a+i.unit*i.qty,0);
+ $("#fee").textContent=money(fee);$("#total").textContent=money(sub+fee);}
+function checkout(){
+ const fee=window._city==="Floriano"?D.settings.feeFloriano:D.settings.feeBarao;
+ const sub=bag.reduce((a,i)=>a+i.unit*i.qty,0);
+ const lines=[`Olá, ${D.settings.name}! Quero fazer um pedido:`,"",
+  ...bag.map(i=>`${i.qty}× ${i.label} — ${money(i.unit*i.qty)}`),"",
+  `Subtotal: ${money(sub)}`,`Entrega (${window._city}): ${money(fee)}`,`Total: ${money(sub+fee)}`];
+ const name=$("#cname").value.trim(),addr=$("#caddr").value.trim();
+ if(name)lines.push("Nome: "+name);if(addr)lines.push("Endereço: "+addr);
+ lines.push("Pagamento: "+$("#cpay").value);
+ const msg=encodeURIComponent(lines.join("\n"));
+ const num=D.settings.whatsapp;
+ location.href=num?`https://wa.me/${num}?text=${msg}`:`https://api.whatsapp.com/send?text=${msg}`;
+}
+/* ---------- ADM ---------- */
+async function renderAdm(){
+ const st=await api("/api/admin-status").catch(()=>({hasPassword:false,loggedIn:false}));
+ if(!st.loggedIn){
+  $("#app").innerHTML=`<button class="back" onclick="go('home')">‹ Voltar</button>${logoHtml()}
+  <h1>Painel ADM</h1><p class="center mut">${st.hasPassword?"Entre com a sua senha.":"Primeiro acesso: crie a senha do painel."}</p>
+  ${!st.hasPassword&&st.needsSetupCode?`<label>Código de instalação (ADMIN_SETUP_CODE do Render)</label><input id="setupcode">`:""}
+  <label>Senha</label><input id="admpass" type="password">
+  <button class="primary" onclick="admLogin(${st.hasPassword})">${st.hasPassword?"Entrar":"Criar senha e entrar"}</button>`;
+  return;
+ }
+ const s=D.settings;
+ const sec=(title,inner)=>`<details><summary>${title}</summary><div class="det">${inner}</div></details>`;
+ const listRows=(arr,label,fn)=>arr.map((x,i)=>`<div class="listrow"><div class="grow">${label(x)}</div>
+  <button class="iconbtn" onclick="${fn}.move(${x.id},-1)">↑</button>
+  <button class="iconbtn" onclick="${fn}.move(${x.id},1)">↓</button>
+  <button class="iconbtn" onclick="${fn}.edit(${x.id})">Editar</button>
+  <button class="del" onclick="${fn}.del(${x.id})">Excluir</button></div>`).join("")||`<p class="mini">Nada cadastrado ainda.</p>`;
+ $("#app").innerHTML=`<button class="back" onclick="go('home')">‹ Voltar</button>
+ <div class="top">${logoHtml()}<div><h2>Painel ADM</h2><div class="mini">Alterações valem na hora para os clientes.</div></div>
+ <button class="adm-link" onclick="admLogout()">Sair</button></div>
+ ${sec("Logomarca",`<p class="mini">Aparece em círculo na página inicial e no topo do cardápio.</p>
+  <input type="file" accept="image/*" onchange="uploadLogo(this)">
+  ${s.logo?`<button class="ghost" onclick="saveSettings({logo:null})">Remover logomarca</button>`:""}`)}
+ ${sec("A pizzaria",`
+  <label>Nome</label><input id="s-name" value="${esc(s.name)}">
+  <label>Aviso (opcional)</label><input id="s-notice" value="${esc(s.notice)}">
+  <label>Horário</label><input id="s-hours" value="${esc(s.hours)}">
+  <div class="check"><input type="checkbox" id="s-open" ${s.isOpen?"checked":""}><span>Aberto agora</span></div>
+  <div class="row"><div><label>Taxa Floriano (R$)</label><input id="s-feeF" value="${reais(s.feeFloriano)}"></div>
+  <div><label>Taxa Barão de Grajaú (R$)</label><input id="s-feeB" value="${reais(s.feeBarao)}"></div></div>
+  <label>Borda recheada (R$)</label><input id="s-borda" value="${reais(s.bordaPrice)}">
+  <label>WhatsApp da pizzaria (com DDD)</label><input id="s-whats" value="${esc(s.whatsapp)}" placeholder="5589999999999">
+  <label>Texto do rodapé (final do site)</label><textarea id="s-footer" rows="3">${esc(s.footerText)}</textarea>
+  <label>Texto da página Novidades</label><textarea id="s-novtext" rows="2">${esc(s.novidadesText)}</textarea>
+  <button class="primary" onclick="saveShop()">Salvar</button>`)}
+ ${sec("Novidades",listRows(D.novidades,n=>`<b>${esc(n.title)}</b> ${n.available?"":"(oculta)"}`,"Nov")+
+  `<button class="primary" onclick="Nov.edit(0)">+ Nova novidade</button>`)}
+ ${sec("Promoções",D.items.map(it=>`<div class="listrow"><div class="grow"><b>${esc(it.name)}</b><br>
+   <span class="mini">${isPromo(it)?"Em promoção: "+priceLabel(it):"Sem promoção"}</span></div>
+   <button class="iconbtn" onclick="editPromo(${it.id})">${isPromo(it)?"Editar":"Promover"}</button></div>`).join(""))}
+ ${sec("Combos",listRows(D.combos,c=>`<b>${esc(c.name)}</b> · ${money(c.price)} ${c.available?"":"(oculto)"}`,"Combo")+
+  `<button class="primary" onclick="Combo.edit(0)">+ Novo combo</button>`)}
+ ${sec("Adicionais",listRows(D.extras,e=>`<b>${esc(e.name)}</b> · ${money(e.price)} ${e.available?"":"(indisponível)"}`,"Extra")+
+  `<button class="primary" onclick="Extra.edit(0)">+ Novo adicional</button>`)}
+ ${sec("Itens do cardápio",listRows(D.items,it=>`<b>${esc(it.name)}</b> <span class="mini">${esc(it.category)}</span> ${it.available?"":"(indisponível)"}`,"Item")+
+  `<button class="primary" onclick="Item.edit(0)">+ Novo item</button>`)}
+ ${sec("Trocar a senha",`<label>Senha atual</label><input id="pw-cur" type="password">
+  <label>Senha nova</label><input id="pw-new" type="password">
+  <button class="primary" onclick="changePass()">Trocar senha</button>`)}
+ ${footer()}`;
+ document.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{
+  if(d.open)document.querySelectorAll("details").forEach(o=>{if(o!==d)o.open=false;});}));
+}
+async function admLogin(has){
+ try{await api(has?"/api/login":"/api/setup",{password:$("#admpass").value,setupCode:$("#setupcode")?.value});
+  toast("Bem-vindo ao painel!");renderAdm();}
+ catch(e){toast(e.message);}
+}
+async function admLogout(){await api("/api/logout",{});go("home");}
+async function refresh(){D=await api("/api/menu");renderAdm();}
+async function saveSettings(extra){
+ const s=D.settings;
+ await api("/api/settings",Object.assign({name:s.name,notice:s.notice,hours:s.hours,isOpen:s.isOpen,
+  feeFloriano:s.feeFloriano,feeBarao:s.feeBarao,bordaPrice:s.bordaPrice,whatsapp:s.whatsapp,
+  footerText:s.footerText,novidadesText:s.novidadesText},extra));
+ toast("Salvo!");refresh();
+}
+async function saveShop(){
+ try{await saveSettings({name:$("#s-name").value,notice:$("#s-notice").value,hours:$("#s-hours").value,
+  isOpen:$("#s-open").checked,feeFloriano:cents($("#s-feeF").value)??0,feeBarao:cents($("#s-feeB").value)??0,
+  bordaPrice:cents($("#s-borda").value)??0,whatsapp:$("#s-whats").value,
+  footerText:$("#s-footer").value,novidadesText:$("#s-novtext").value});}
+ catch(e){toast(e.message);}
+}
+function readPhoto(input,cb){const f=input.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{const max=640,sc=Math.min(1,max/Math.max(img.width,img.height));
+  const cv=document.createElement("canvas");cv.width=img.width*sc;cv.height=img.height*sc;
+  cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);cb(cv.toDataURL("image/jpeg",.85));};
+ img.src=URL.createObjectURL(f);}
+function uploadLogo(input){readPhoto(input,async data=>{try{await saveSettings({logo:data});}catch(e){toast(e.message);}});}
+async function changePass(){try{await api("/api/change-password",{current:$("#pw-cur").value,password:$("#pw-new").value});
+ toast("Senha trocada!");}catch(e){toast(e.message);}}
+function formSheet(title,inner,saveFn){
+ $("#panel").innerHTML=`<h2>${title}</h2>${inner}
+ <button class="primary" onclick="${saveFn}">Salvar</button>
+ <button class="ghost" onclick="closeSheet()">Cancelar</button>`;
+ $("#sheet").classList.add("open");
+}
+let editId=0,editPhoto=undefined;
+const Item={
+ edit(id){editId=id;editPhoto=undefined;const it=D.items.find(x=>x.id===id)||{kind:"pizza",available:true,allowBorda:true,allowExtras:true};
+  formSheet(id?"Editar item":"Novo item",`
+  <label>Nome</label><input id="f-name" value="${esc(it.name||"")}">
+  <label>Descrição</label><input id="f-desc" value="${esc(it.description||"")}">
+  <label>Categoria</label><input id="f-cat" value="${esc(it.category||"Tradicionais")}">
+  <label>Tipo</label><select id="f-kind"><option value="pizza" ${it.kind==="pizza"?"selected":""}>Pizza (P/M/G)</option>
+  <option value="single" ${it.kind==="single"?"selected":""}>Preço único</option></select>
+  <div class="row"><div><label>P (R$)</label><input id="f-p" value="${reais(it.priceP)}"></div>
+  <div><label>M (R$)</label><input id="f-m" value="${reais(it.priceM)}"></div>
+  <div><label>G (R$)</label><input id="f-g" value="${reais(it.priceG)}"></div>
+  <div><label>Único (R$)</label><input id="f-s" value="${reais(it.priceSingle)}"></div></div>
+  <div class="check"><input type="checkbox" id="f-borda" ${it.allowBorda?"checked":""}><span>Oferecer borda recheada neste sabor</span></div>
+  <div class="check"><input type="checkbox" id="f-extras" ${it.allowExtras?"checked":""}><span>Oferecer adicionais neste sabor</span></div>
+  <div class="check"><input type="checkbox" id="f-avail" ${it.available?"checked":""}><span>Disponível no cardápio</span></div>
+  <label>Foto</label><input type="file" accept="image/*" onchange="readPhoto(this,d=>editPhoto=d)">
+  ${it.photo?`<button class="ghost" onclick="editPhoto=null;toast('Foto será removida ao salvar')">Remover foto</button>`:""}`,"Item.save()");},
+ async save(){try{await api("/api/item",{id:editId||undefined,name:$("#f-name").value,description:$("#f-desc").value,
+   category:$("#f-cat").value,kind:$("#f-kind").value,priceP:cents($("#f-p").value),priceM:cents($("#f-m").value),
+   priceG:cents($("#f-g").value),priceSingle:cents($("#f-s").value),allowBorda:$("#f-borda").checked,
+   allowExtras:$("#f-extras").checked,available:$("#f-avail").checked,photo:editPhoto});
+  closeSheet();toast("Item salvo!");refresh();}catch(e){toast(e.message);}},
+ async del(id){if(confirm("Excluir este item?")){await api("/api/item/delete",{id});refresh();}},
+ async move(id,dir){await api("/api/item/move",{id,dir});refresh();}
+};
+function editPromo(id){editId=id;const it=D.items.find(x=>x.id===id);
+ formSheet("Promoção · "+esc(it.name),`
+ <p class="mini">Preço normal: ${priceLabel(it)}. Deixe vazio para tirar da promoção.</p>
+ ${it.kind==="pizza"?`<div class="row"><div><label>Promo P (R$)</label><input id="pr-p" value="${reais(it.promoP)}"></div>
+ <div><label>Promo M (R$)</label><input id="pr-m" value="${reais(it.promoM)}"></div>
+ <div><label>Promo G (R$)</label><input id="pr-g" value="${reais(it.promoG)}"></div></div>`
+ :`<label>Preço promocional (R$)</label><input id="pr-s" value="${reais(it.promoSingle)}">`}`,"savePromo()");}
+async function savePromo(){try{await api("/api/promo",{id:editId,
+ promoP:cents($("#pr-p")?.value),promoM:cents($("#pr-m")?.value),promoG:cents($("#pr-g")?.value),
+ promoSingle:cents($("#pr-s")?.value)});closeSheet();toast("Promoção salva!");refresh();}catch(e){toast(e.message);}}
+function makeCrud(key,arrName,fields){
+ return{
+  edit(id){editId=id;editPhoto=undefined;const x=D[arrName].find(v=>v.id===id)||{available:true};
+   formSheet((id?"Editar ":"Novo ")+key,fields(x),"window._crud.save()");},
+  async save(){try{await api("/api/"+key,window._crud.values());closeSheet();toast("Salvo!");refresh();}catch(e){toast(e.message);}},
+  async del(id){if(confirm("Excluir?")){await api(`/api/${key}/delete`,{id});refresh();}},
+  async move(id,dir){await api(`/api/${key}/move`,{id,dir});refresh();}
+ };
+}
+const Extra=makeCrud("extra","extras",e=>`
+ <label>Nome do adicional</label><input id="f-name" value="${esc(e.name||"")}">
+ <label>Valor (R$)</label><input id="f-price" value="${reais(e.price)}">
+ <div class="check"><input type="checkbox" id="f-avail" ${e.available?"checked":""}><span>Disponível</span></div>`);
+Extra.values=()=>({id:editId||undefined,name:$("#f-name").value,price:cents($("#f-price").value)??0,available:$("#f-avail").checked});
+const Combo=makeCrud("combo","combos",c=>`
+ <label>Nome do combo</label><input id="f-name" value="${esc(c.name||"")}">
+ <label>O que vem no combo</label><textarea id="f-desc" rows="2">${esc(c.description||"")}</textarea>
+ <label>Preço (R$)</label><input id="f-price" value="${reais(c.price)}">
+ <div class="check"><input type="checkbox" id="f-avail" ${c.available?"checked":""}><span>Disponível</span></div>
+ <label>Foto</label><input type="file" accept="image/*" onchange="readPhoto(this,d=>editPhoto=d)">
+ ${c.photo?`<button class="ghost" onclick="editPhoto=null;toast('Foto será removida ao salvar')">Remover foto</button>`:""}`);
+Combo.values=()=>({id:editId||undefined,name:$("#f-name").value,description:$("#f-desc").value,
+ price:cents($("#f-price").value)??0,available:$("#f-avail").checked,photo:editPhoto});
+const Nov=makeCrud("novidade","novidades",n=>`
+ <label>Título</label><input id="f-name" value="${esc(n.title||"")}">
+ <label>Texto</label><textarea id="f-text" rows="3">${esc(n.text||"")}</textarea>
+ <div class="check"><input type="checkbox" id="f-avail" ${n.available?"checked":""}><span>Visível para clientes</span></div>`);
+Nov.values=()=>({id:editId||undefined,title:$("#f-name").value,text:$("#f-text").value,available:$("#f-avail").checked});
+[Extra,Combo,Nov].forEach(c=>{const orig=c.edit.bind(c);c.edit=id=>{window._crud=c;orig(id);};});
+(async()=>{try{D=await api("/api/menu");render();}
+ catch(e){$("#app").innerHTML=`<p class="center">Não foi possível carregar. Recarregue a página.</p>`;}})();
+</script>
+</body></html>
