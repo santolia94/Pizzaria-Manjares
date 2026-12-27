@@ -3,9 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pizzaria Manjares</title>
 <style>
-:root{--c:#c62828;--c2:#8e1414;--bg:#fff8f2;--card:#fff;--ink:#2b1a12;--mut:#7a6558;--line:#f0ddd0}
-body[data-theme=azul]{--c:#1565c0;--c2:#0d3f7a;--bg:#f2f7ff;--line:#d5e5f7}
-body[data-theme=laranja]{--c:#ef6c00;--c2:#b34e00;--bg:#fff6ec;--line:#f7e0c4}
+:root{--c:#d50000;--c2:#7f0000;--c3:#ffc107;--bg:#fff1e0;--card:#fff;--ink:#2b1206;--mut:#7a5540;--line:#ffd9b3}
+body[data-theme=azul]{--c:#0d47a1;--c2:#002171;--c3:#00e5ff;--bg:#e1f0ff;--line:#b3d4ff;--mut:#3d5a80}
+body[data-theme=laranja]{--c:#e65100;--c2:#8d2f00;--c3:#ffd600;--bg:#fff0d6;--line:#ffcf99;--mut:#8a5a2b}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 button{font:inherit;cursor:pointer}input,select,textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 label{font-size:.85rem;color:var(--mut);display:block;margin:10px 0 4px}
@@ -55,6 +55,71 @@ details[open] summary::after{content:"▾"}
 footer{text-align:center;color:var(--mut);white-space:pre-line;padding:26px 10px 10px;font-size:.9rem}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;background:#222;color:#fff;padding:10px 18px;border-radius:999px;display:none;z-index:50}
 .search{margin:10px 0}
+.hero{background:linear-gradient(145deg,var(--c) 0%,var(--c2) 100%);border-radius:28px;padding:26px 18px 22px;margin:4px 0 16px;text-align:center;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.28);position:relative;overflow:hidden}
+.hero::before{content:"🍕";position:absolute;font-size:9rem;opacity:.14;right:-24px;top:-34px;transform:rotate(18deg)}
+.hero::after{content:"🍕";position:absolute;font-size:6rem;opacity:.12;left:-18px;bottom:-30px;transform:rotate(-16deg)}
+.hero .logo{margin:0 auto 10px;border:5px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.35);position:relative;z-index:1}
+.hero h1{color:#fff;font-size:2rem;margin:2px 0 4px;position:relative;z-index:1;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.hero .slogan{color:var(--c3);font-weight:800;margin:0 0 12px;position:relative;z-index:1}
+.hero .open{position:relative;z-index:1;font-size:.95rem;padding:6px 16px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.open.on{background:#00c853;color:#fff}.open.off{background:#212121;color:#ff8a80}
+.notice{background:var(--c3);color:#3e2723;font-weight:800;text-align:center;border-radius:16px;padding:13px 16px;margin:0 0 14px;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.infogrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.infocard{background:var(--card);border:2px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:14px;box-shadow:0 6px 18px rgba(0,0,0,.09)}
+.infocard .ic{font-size:1.6rem;display:block;margin-bottom:4px}
+.infocard b{display:block;color:var(--c2);margin-bottom:3px}
+.infocard span,.infocard a{color:var(--ink);font-size:.93rem;line-height:1.45}
+.infocard a{font-weight:700;text-decoration:none;color:var(--c)}
+.sizes-strip{background:linear-gradient(90deg,var(--c2),var(--c));color:#fff;border-radius:18px;padding:14px 12px;margin:0 0 6px;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.sizes-strip b{color:var(--c3)}
+.sizes-strip .sz{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 11px;margin:3px 2px;font-size:.88rem;font-weight:700}
+.opt{border:2px solid var(--line);border-left:8px solid var(--c);box-shadow:0 8px 20px rgba(0,0,0,.10);padding:16px}
+.opt .ic{background:linear-gradient(145deg,var(--c),var(--c2));width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.opt b{color:var(--c2);font-size:1.3rem}
+.opt .arrow{margin-left:auto;color:var(--c);font-size:1.7rem;font-weight:900;flex:none}
+.themes button{width:52px;height:52px;box-shadow:0 5px 14px rgba(0,0,0,.22)}
+.themes button.sel{border-color:var(--ink);transform:scale(1.12)}
+.badge{background:linear-gradient(90deg,var(--c),var(--c2))}
+.add{background:linear-gradient(145deg,var(--c),var(--c2));box-shadow:0 5px 14px rgba(0,0,0,.2)}
+.primary{background:linear-gradient(145deg,var(--c),var(--c2))}
+.bagbar{background:linear-gradient(90deg,var(--c2),var(--c))}
+@media(max-width:420px){.infogrid{gap:9px}.infocard{padding:11px}.hero h1{font-size:1.7rem}}
+/* --- interface geral: cardápio, novidades, promoções, combos, sacolinha, ADM --- */
+.back{font-size:1.05rem;padding:10px 4px}
+.top{background:linear-gradient(135deg,var(--c),var(--c2));border-radius:22px;padding:14px 16px;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.24);margin-bottom:14px}
+.top .logo{border:3px solid #fff;box-shadow:0 5px 16px rgba(0,0,0,.3)}
+.top h2{font-size:1.45rem}
+.top .mini{color:rgba(255,255,255,.92)}
+.top .adm-link{color:#fff;border:2px solid rgba(255,255,255,.7);font-weight:700;background:rgba(255,255,255,.14)}
+.cat{background:linear-gradient(90deg,var(--c2),var(--c));color:#fff;border-radius:14px;padding:10px 14px;margin:24px 0 10px;font-size:1.15rem;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.search{border:2px solid var(--c);border-radius:16px;padding:14px;font-size:1rem;box-shadow:0 5px 14px rgba(0,0,0,.08)}
+.item{border:2px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 7px 18px rgba(0,0,0,.09);align-items:flex-start}
+.item img{width:84px;height:84px;border-radius:16px;border:2px solid var(--line)}
+.item .ph{width:84px;height:84px;border-radius:16px;background:linear-gradient(145deg,var(--c),var(--c2));font-size:2.2rem;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.item b{font-size:1.1rem;color:var(--c2);line-height:1.3}
+.item .mut{line-height:1.45}
+.price{font-size:1.08rem}
+.sizes{margin-top:7px}
+.sizes span{display:block;background:var(--bg);border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:9px;padding:3px 9px;margin:4px 0;color:var(--ink);font-weight:700;white-space:nowrap}
+.badge{padding:2px 9px;font-size:.72rem;vertical-align:middle;white-space:nowrap}
+.badge.special{background:var(--c3);color:#3e2723;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.add{padding:12px 18px;font-size:1rem;align-self:center}
+.panel{border-top:7px solid var(--c);box-shadow:0 -10px 34px rgba(0,0,0,.3)}
+.panel h2{color:var(--c2);margin-top:2px}
+.chip{border:2px solid var(--line);border-radius:14px;font-weight:600}
+.chip.sel{border-color:var(--c);background:linear-gradient(145deg,var(--c),var(--c2));color:#fff;font-weight:800}
+.chip.sel .mini{color:rgba(255,255,255,.9)}
+.check{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0}
+.check input{width:20px;height:20px;accent-color:var(--c);flex:none}
+.qty button{border:2px solid var(--c);color:var(--c);font-weight:900;width:44px;height:44px}
+.qty b{font-size:1.25rem}
+.listrow{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;margin:8px 0}
+details{border:2px solid var(--line);box-shadow:0 6px 16px rgba(0,0,0,.07)}
+summary{color:var(--c2);font-size:1.05rem}
+footer{background:var(--card);border:2px solid var(--line);border-radius:18px;margin-top:22px;box-shadow:0 6px 16px rgba(0,0,0,.07)}
+input,select,textarea{border:1.5px solid var(--line)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--c);border-color:var(--c)}
+@media(max-width:420px){.item img,.item .ph{width:68px;height:68px}.add{padding:11px 13px}}
 </style></head><body>
 <div class="wrap" id="app"><p class="center mut">Carregando…</p></div>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
@@ -64,6 +129,8 @@ footer{text-align:center;color:var(--mut);white-space:pre-line;padding:26px 10px
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=c=>"R$ "+(c/100).toFixed(2).replace(".",",");
+function fmtPhone(n){const d=String(n||"").replace(/\D/g,"").replace(/^55/,"");
+ return d.length===11?"("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7):d;}
 function cents(v){const n=parseFloat(String(v??"").replace(/\./g,"").replace(",","."));return isNaN(n)?null:Math.round(n*100);}
 function reais(c){return c==null?"":(c/100).toFixed(2).replace(".",",");}
 let D=null,view="home",bag=[],theme=localStorage.getItem("manjares-theme")||"vermelho";
@@ -87,21 +154,27 @@ function render(){
  const app=$("#app");document.title=D.settings.name;
  if(view==="home"){
   const s=D.settings;
-  app.innerHTML=`${logoHtml()}<h1>${esc(s.name)}</h1>
-  <p class="center mut">${esc(s.hours)}<br>Entrega em Floriano-PI (${money(s.feeFloriano)}) e Barão de Grajaú-MA (${money(s.feeBarao)})</p>
-  <p class="center">${openBadge()}</p>
-  <p class="center mut">WhatsApp: (89) 99413-3774 · (89) 99468-0095<br>Pagamento: ${esc(s.paymentText||"Pix, débito, crédito (com acréscimo) ou espécie")}<br>P 25 cm (1 sabor) · M 30 cm (até 2) · G 35 cm (até 3) · GG 40 cm (até 4)</p>
-  ${s.notice?`<p class="center"><b>${esc(s.notice)}</b></p>`:""}
-  <button class="opt" onclick="go('cardapio')"><span class="ic">🍕</span><span><b>Cardápio</b><span>Faça seu pedido</span></span></button>
-  <button class="opt" onclick="go('novidades')"><span class="ic">✨</span><span><b>Novidades</b><span>Conheça as novidades da nossa pizzaria</span></span></button>
-  <button class="opt" onclick="go('promocoes')"><span class="ic">🏷️</span><span><b>Promoções</b><span>Preços especiais pra você</span></span></button>
-  <button class="opt" onclick="go('combos')"><span class="ic">🎁</span><span><b>Combos</b><span>Mais sabor por menos</span></span></button>
-  <p class="center mut">Tema do cardápio</p>
-  <div class="themes">${[["vermelho","#c62828"],["azul","#1565c0"],["laranja","#ef6c00"]].map(([t,c])=>
+  app.innerHTML=`<div class="hero">${logoHtml()}<h1>${esc(s.name)}</h1>
+  <p class="slogan">🍕 Pizza quentinha, do forno pra sua casa! 🛵</p>${openBadge()}</div>
+  ${s.notice?`<div class="notice">📣 ${esc(s.notice)}</div>`:""}
+  <div class="infogrid">
+   <div class="infocard"><span class="ic">🕐</span><b>Horário</b><span>${esc(s.hours)}<br>${s.isOpen?"🟢 Aberto agora":"🔴 Fechado agora"}</span></div>
+   <div class="infocard"><span class="ic">🛵</span><b>Entrega</b><span>Floriano-PI · <b>${money(s.feeFloriano)}</b><br>Barão de Grajaú-MA · <b>${money(s.feeBarao)}</b></span></div>
+   <div class="infocard"><span class="ic">📞</span><b>Contatos</b><span>${s.whatsapp?`WhatsApp<br><a href="https://wa.me/${esc(s.whatsapp)}">${esc(fmtPhone(s.whatsapp))}</a>`:""}${s.phone2?`<br><a href="https://wa.me/${esc(s.phone2)}">${esc(fmtPhone(s.phone2))}</a>`:""}</span></div>
+   <div class="infocard"><span class="ic">💳</span><b>Pagamento</b><span>${esc(s.paymentText||"Pix, débito, crédito (com acréscimo) ou espécie")}</span></div>
+  </div>
+  <div class="sizes-strip"><b>Tamanhos:</b><br>
+   <span class="sz">P · 25 cm · 1 sabor</span><span class="sz">M · 30 cm · até 2</span><span class="sz">G · 35 cm · até 3</span><span class="sz">GG · 40 cm · até 4</span></div>
+  <button class="opt" onclick="go('cardapio')"><span class="ic">🍕</span><span><b>Cardápio</b><span>Faça seu pedido</span></span><span class="arrow">›</span></button>
+  <button class="opt" onclick="go('novidades')"><span class="ic">✨</span><span><b>Novidades</b><span>Conheça as novidades da nossa pizzaria</span></span><span class="arrow">›</span></button>
+  <button class="opt" onclick="go('promocoes')"><span class="ic">🏷️</span><span><b>Promoções</b><span>Preços especiais pra você</span></span><span class="arrow">›</span></button>
+  <button class="opt" onclick="go('combos')"><span class="ic">🎁</span><span><b>Combos</b><span>Mais sabor por menos</span></span><span class="arrow">›</span></button>
+  <p class="center"><b>Tema do cardápio</b></p>
+  <div class="themes">${[["vermelho","#d50000"],["azul","#0d47a1"],["laranja","#e65100"]].map(([t,c])=>
    `<button aria-label="Tema ${t}" class="${theme===t?"sel":""}" style="background:${c}" onclick="setTheme('${t}')"></button>`).join("")}</div>
   <p class="center"><button class="adm-link" onclick="go('adm')">Painel ADM</button></p>${footer()}${bagBar()}`;
  }else if(view==="cardapio")renderMenu(false);
- else if(view==="promocoes")renderMenu(true);
+ else if(view==="promocoes")renderPromocoes();
  else if(view==="novidades"){
   const list=D.novidades.filter(n=>n.available);
   app.innerHTML=header("Novidades")+(D.settings.novidadesText?`<p>${esc(D.settings.novidadesText)}</p>`:"")+
@@ -124,19 +197,83 @@ function priceLabel(it){
  return `<span class="sizes">${parts.map(x=>`<span>${x[0]} — ${money(x[1])}</span>`).join("")}</span>`;
 }
 function isPromo(it){return it.promoP!=null||it.promoM!=null||it.promoG!=null||it.promoGG!=null||it.promoSingle!=null;}
+function itemCard(it){return `
+   <div class="item">${it.photo?`<img src="${it.photo}" alt="">`:`<div class="ph">🍕</div>`}
+   <div><b>${esc(it.name)} ${isPromo(it)?'<span class="badge">PROMOÇÃO</span>':""} ${it.isSpecial?'<span class="badge special">⭐ ESPECIAL +'+money(it.specialPrice??900)+'</span>':""}</b>
+   <span class="mut">${esc(it.description)}</span><br><span class="price">${priceLabel(it)}</span></div>
+   <button class="add" onclick="openItem(${it.id})">Adicionar</button></div>`;}
 function renderMenu(onlyPromo){
  let items=D.items.filter(i=>i.available&&(!onlyPromo||isPromo(i)));
  const q=($("#search")?.value||"").toLowerCase();
  const cats=[...new Set(items.map(i=>i.category))];
  $("#app").innerHTML=header(onlyPromo?"Promoções":"Cardápio")+
   (onlyPromo?"":`<input class="search" id="search" placeholder="Buscar sabor…" value="${esc(q)}" oninput="renderMenu(false);const s=$('#search');s.focus();s.setSelectionRange(s.value.length,s.value.length)">`)+
-  (items.length?cats.map(cat=>`<h3 class="cat">${esc(cat)}</h3>`+items.filter(i=>i.category===cat&&i.name.toLowerCase().includes(q)).map(it=>`
-   <div class="item">${it.photo?`<img src="${it.photo}" alt="">`:`<div class="ph">🍕</div>`}
-   <div><b>${esc(it.name)} ${isPromo(it)?'<span class="badge">PROMOÇÃO</span>':""} ${it.isSpecial?'<span class="badge">ESPECIAL +'+money(it.specialPrice??900)+'</span>':""}</b>
-   <span class="mut">${esc(it.description)}</span><br><span class="price">${priceLabel(it)}</span></div>
-   <button class="add" onclick="openItem(${it.id})">Adicionar</button></div>`).join("")).join("")
+  (items.length?cats.map(cat=>`<h3 class="cat">${esc(cat)}</h3>`+items.filter(i=>i.category===cat&&i.name.toLowerCase().includes(q)).map(itemCard).join("")).join("")
   :`<p class="center mut">${onlyPromo?"Nenhuma promoção ativa no momento.":"Nada por aqui ainda."}</p>`)+footer()+bagBar();
 }
+/* Validade inteligente da promoção: disponível + dentro das datas + dia da semana certo.
+   Sem data = sem limite; nenhum dia marcado = todos os dias. */
+const WEEKDAYS=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const WEEKDAYS_SHORT=["dom","seg","ter","qua","qui","sex","sáb"];
+function todayStr(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function promoActive(pr){
+ if(!pr.available)return false;
+ const today=todayStr();
+ if(pr.startsOn&&today<pr.startsOn)return false;
+ if(pr.endsOn&&today>pr.endsOn)return false;
+ if(pr.weekdays&&pr.weekdays.length&&!pr.weekdays.includes(new Date().getDay()))return false;
+ return true;
+}
+function fmtDate(s){if(!s)return"";const[y,m,d]=s.split("-");return d+"/"+m+"/"+y;}
+function promoValidity(pr){
+ const parts=[];
+ if(pr.startsOn&&pr.endsOn)parts.push("Válida de "+fmtDate(pr.startsOn)+" até "+fmtDate(pr.endsOn));
+ else if(pr.endsOn)parts.push("Válida até "+fmtDate(pr.endsOn));
+ else if(pr.startsOn)parts.push("Válida a partir de "+fmtDate(pr.startsOn));
+ if(pr.weekdays&&pr.weekdays.length&&pr.weekdays.length<7)
+  parts.push("Somente: "+[1,2,3,4,5,6,0].filter(d=>pr.weekdays.includes(d)).map(d=>WEEKDAYS[d]).join(", "));
+ return parts.join(" · ");
+}
+function promoCard(pr){const val=promoValidity(pr);return `<div class="item">
+ ${pr.photo?`<img src="${pr.photo}" alt="">`:`<div class="ph">🏷️</div>`}
+ <div><b>${esc(pr.title)} <span class="badge">PROMOÇÃO</span></b>
+ ${pr.description?`<span class="mut">${esc(pr.description)}</span><br>`:""}
+ ${pr.includes?`<span class="mut"><b>O que vai incluso:</b> ${esc(pr.includes)}</span><br>`:""}
+ <span class="price">${pr.oldPrice!=null&&pr.oldPrice>pr.price?`<span class="old">${money(pr.oldPrice)}</span> `:""}${money(pr.price)}</span>
+ ${val?`<br><span class="mini">🗓️ ${esc(val)}</span>`:""}</div>
+ <button class="add" onclick="openPromo(${pr.id})">Adicionar</button></div>`;}
+function renderPromocoes(){
+ const promos=(D.promocoes||[]).filter(promoActive);
+ const items=D.items.filter(i=>i.available&&isPromo(i));
+ $("#app").innerHTML=header("Promoções")+
+  (promos.length||items.length
+   ?(promos.length?`<h3 class="cat">Promoções da casa</h3>`+promos.map(promoCard).join(""):"")+
+    (items.length?`<h3 class="cat">Sabores em promoção</h3>`+items.map(itemCard).join(""):"")
+   :`<p class="center mut">Nenhuma promoção ativa no momento.</p>`)+footer()+bagBar();
+}
+let curPromo=null,promoQty=1,promoObs="";
+function openPromo(id){curPromo=(D.promocoes||[]).find(x=>x.id===id);
+ if(!curPromo||!promoActive(curPromo)){toast("Essa promoção não está válida agora.");render();return;}
+ promoQty=1;promoObs="";drawPromo();}
+function drawPromo(){const pr=curPromo,val=promoValidity(pr);
+ $("#panel").innerHTML=`<h2>${esc(pr.title)} <span class="badge">PROMOÇÃO</span></h2>
+ ${pr.description?`<p class="mut">${esc(pr.description)}</p>`:""}
+ ${pr.includes?`<p><b>O que vai incluso:</b> ${esc(pr.includes)}</p>`:""}
+ <p><span class="price">${pr.oldPrice!=null&&pr.oldPrice>pr.price?`<span class="old">${money(pr.oldPrice)}</span> `:""}${money(pr.price)}</span>
+ ${val?`<br><span class="mini">🗓️ ${esc(val)}</span>`:""}</p>
+ <label>Observação</label><input id="promo-obs" placeholder="Ex.: sem cebola" value="${esc(promoObs)}" oninput="promoObs=this.value">
+ <label>Quantidade</label><div class="qty"><button onclick="promoQty=Math.max(1,promoQty-1);drawPromo()">−</button><b>${promoQty}</b>
+ <button onclick="promoQty++;drawPromo()">+</button></div>
+ <button class="primary" onclick="confirmPromo()">Adicionar ao pedido · ${money(pr.price*promoQty)}</button>
+ <button class="ghost" onclick="closeSheet()">Voltar</button>`;
+ $("#sheet").classList.add("open");}
+function confirmPromo(){const pr=curPromo;
+ if(!promoActive(pr)){closeSheet();toast("Essa promoção não está válida agora.");render();return;}
+ let label="Promoção: "+pr.title;
+ if(pr.includes)label+=" · inclui: "+pr.includes;
+ if(promoObs.trim())label+=" · obs: "+promoObs.trim();
+ bag.push({label,unit:pr.price,qty:promoQty});
+ closeSheet();toast(pr.title+" adicionada ao pedido");render();}
 function go(v){view=v;render();}
 function setTheme(t){theme=t;document.body.dataset.theme=t;localStorage.setItem("manjares-theme",t);render();}
 let cur=null,curSize="M",curQty=1,curFlavors=new Set(),curBorda=false,curExtras=new Set(),curObs="";
@@ -211,7 +348,7 @@ function openBag(){
   <button class="chip" id="cityB" onclick="setCity('Barão de Grajaú')">Barão de Grajaú · ${money(D.settings.feeBarao)}</button></div>
  <label>Endereço</label><input id="caddr" placeholder="Rua, número, bairro">
  <label>Pagamento</label><select id="cpay"><option>Pix</option><option>Débito</option><option>Crédito (com acréscimo)</option><option>Espécie</option></select>
- <p>Subtotal <b>${money(sub)}</b> · Entrega <b id="fee"></b> · Total <b class="price" id="total"></b></p>
+ <div class="sizes-strip" style="text-align:left">Subtotal <b>${money(sub)}</b> · Entrega <b id="fee"></b><br>Total <b id="total" style="font-size:1.35rem"></b></div>
  <button class="primary" onclick="checkout()">Finalizar pelo WhatsApp</button>
  <button class="ghost" onclick="closeSheet()">Continuar pedindo</button>`;
  $("#sheet").classList.add("open");setCity(window._city||"Floriano");
@@ -274,14 +411,17 @@ async function renderAdm(){
   <button class="primary" onclick="saveShop()">Salvar</button>`)}
  ${sec("Novidades",listRows(D.novidades,n=>`<b>${esc(n.title)}</b> ${n.available?"":"(oculta)"}`,"Nov")+
   `<button class="primary" onclick="Nov.edit(0)">+ Nova novidade</button>`)}
- ${sec("Promoções",D.items.map(it=>`<div class="listrow"><div class="grow"><b>${esc(it.name)}</b><br>
+ ${sec("Promoções",listRows(D.promocoes||[],pr=>`<b>${esc(pr.title)}</b> · ${money(pr.price)} ${pr.available?(promoActive(pr)?"":"(fora da validade)"): "(indisponível)"}${promoValidity(pr)?`<br><span class="mini">🗓️ ${esc(promoValidity(pr))}</span>`:""}`,"Promo")+
+  `<button class="primary" onclick="Promo.edit(0)">+ Nova promoção</button>
+  <h3 class="cat">Promover um sabor do cardápio</h3>`+
+  D.items.map(it=>`<div class="listrow"><div class="grow"><b>${esc(it.name)}</b><br>
    <span class="mini">${isPromo(it)?"Em promoção: "+priceLabel(it):"Sem promoção"}</span></div>
    <button class="iconbtn" onclick="editPromo(${it.id})">${isPromo(it)?"Editar":"Promover"}</button></div>`).join(""))}
  ${sec("Combos",listRows(D.combos,c=>`<b>${esc(c.name)}</b> · ${money(c.price)} ${c.available?"":"(oculto)"}`,"Combo")+
   `<button class="primary" onclick="Combo.edit(0)">+ Novo combo</button>`)}
  ${sec("Adicionais",listRows(D.extras,e=>`<b>${esc(e.name)}</b> · ${money(e.price)} ${e.available?"":"(indisponível)"}`,"Extra")+
   `<button class="primary" onclick="Extra.edit(0)">+ Novo adicional</button>`)}
- ${sec("Itens do cardápio",listRows(D.items,it=>`<b>${esc(it.name)}</b> <span class="mini">${esc(it.category)}</span>${it.isSpecial?' <span class="badge">ESPECIAL +'+money(it.specialPrice??900)+'</span>':""} ${it.available?"":"(indisponível)"}`,"Item")+
+ ${sec("Itens do cardápio",listRows(D.items,it=>`<b>${esc(it.name)}</b> <span class="mini">${esc(it.category)}</span>${it.isSpecial?' <span class="badge special">⭐ ESPECIAL +'+money(it.specialPrice??900)+'</span>':""} ${it.available?"":"(indisponível)"}`,"Item")+
   `<button class="primary" onclick="Item.edit(0)">+ Novo item</button>`)}
  ${sec("Trocar a senha",`<label>Senha atual</label><input id="pw-cur" type="password">
   <label>Senha nova</label><input id="pw-new" type="password">
@@ -366,10 +506,10 @@ function editPromo(id){editId=id;const it=D.items.find(x=>x.id===id);
 async function savePromo(){try{await api("/api/promo",{id:editId,
  promoP:cents($("#pr-p")?.value),promoM:cents($("#pr-m")?.value),promoG:cents($("#pr-g")?.value),promoGG:cents($("#pr-gg")?.value),
  promoSingle:cents($("#pr-s")?.value)});closeSheet();toast("Promoção salva!");refresh();}catch(e){toast(e.message);}}
-function makeCrud(key,arrName,fields){
+function makeCrud(key,arrName,fields,label){
  return{
   edit(id){editId=id;editPhoto=undefined;const x=D[arrName].find(v=>v.id===id)||{available:true};
-   formSheet((id?"Editar ":"Novo ")+key,fields(x),"window._crud.save()");},
+   formSheet((id?"Editar ":(label==="promoção"?"Nova ":"Novo "))+(label||key),fields(x),"window._crud.save()");},
   async save(){try{await api("/api/"+key,window._crud.values());closeSheet();toast("Salvo!");refresh();}catch(e){toast(e.message);}},
   async del(id){if(confirm("Excluir?")){await api(`/api/${key}/delete`,{id});refresh();}},
   async move(id,dir){await api(`/api/${key}/move`,{id,dir});refresh();}
@@ -394,7 +534,26 @@ const Nov=makeCrud("novidade","novidades",n=>`
  <label>Texto</label><textarea id="f-text" rows="3">${esc(n.text||"")}</textarea>
  <div class="check"><input type="checkbox" id="f-avail" ${n.available?"checked":""}><span>Visível para clientes</span></div>`);
 Nov.values=()=>({id:editId||undefined,title:$("#f-name").value,text:$("#f-text").value,available:$("#f-avail").checked});
-[Extra,Combo,Nov].forEach(c=>{const orig=c.edit.bind(c);c.edit=id=>{window._crud=c;orig(id);};});
+const Promo=makeCrud("promocao","promocoes",pr=>`
+ <label>Título da promoção</label><input id="f-name" value="${esc(pr.title||"")}" placeholder="Ex.: Terça da Pizza em Dobro">
+ <label>Descrição da promoção</label><textarea id="f-desc" rows="2" placeholder="Ex.: Toda terça, leve 2 e pague 1">${esc(pr.description||"")}</textarea>
+ <label>O que vai incluso</label><textarea id="f-includes" rows="2" placeholder="Ex.: 2 pizzas G de qualquer sabor + refrigerante 2L">${esc(pr.includes||"")}</textarea>
+ <div class="row"><div><label>Valor da promoção (R$)</label><input id="f-price" value="${reais(pr.price)}"></div>
+ <div><label>Valor antigo (R$, opcional)</label><input id="f-oldprice" value="${reais(pr.oldPrice)}"></div></div>
+ <div class="check"><input type="checkbox" id="f-avail" ${pr.available?"checked":""}><span>Disponível para clientes</span></div>
+ <label>Validade (opcional)</label>
+ <div class="row"><div><label>Começa em</label><input type="date" id="f-starts" value="${esc(pr.startsOn||"")}"></div>
+ <div><label>Válida até</label><input type="date" id="f-ends" value="${esc(pr.endsOn||"")}"></div></div>
+ <label>Dias da semana em que vale</label>
+ <p class="mini">Marque os dias certos. Se não marcar nenhum, vale todos os dias.</p>
+ <div class="row" style="flex-wrap:wrap">${[1,2,3,4,5,6,0].map(d=>`<label class="chip" style="flex:0 0 auto;display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" class="f-weekday" value="${d}" style="width:auto" ${(pr.weekdays||[]).includes(d)?"checked":""}>${WEEKDAYS_SHORT[d]}</label>`).join("")}</div>
+ <label>Foto</label><input type="file" accept="image/*" onchange="readPhoto(this,d=>editPhoto=d)">
+ ${pr.photo?`<button class="ghost" onclick="editPhoto=null;toast('Foto será removida ao salvar')">Remover foto</button>`:""}`,"promoção");
+Promo.values=()=>({id:editId||undefined,title:$("#f-name").value,description:$("#f-desc").value,
+ includes:$("#f-includes").value,price:cents($("#f-price").value)??0,oldPrice:cents($("#f-oldprice").value),
+ available:$("#f-avail").checked,startsOn:$("#f-starts").value||null,endsOn:$("#f-ends").value||null,
+ weekdays:[...document.querySelectorAll(".f-weekday:checked")].map(x=>Number(x.value)),photo:editPhoto});
+[Extra,Combo,Nov,Promo].forEach(c=>{const orig=c.edit.bind(c);c.edit=id=>{window._crud=c;orig(id);};});
 (async()=>{try{D=await api("/api/menu");render();}
  catch(e){$("#app").innerHTML=`<p class="center">Não foi possível carregar. Recarregue a página.</p>`;}})();
 </script>

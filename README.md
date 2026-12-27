@@ -17,7 +17,10 @@ O que já vem pronto:
   o pedido e somados no total.
 - **Painel ADM protegido por senha**, em caixinhas expansíveis com setinha:
   Logomarca, A pizzaria (nome, horário, aberto/fechado, taxas, WhatsApp,
-  texto do rodapé), Novidades, Promoções (itens + preço promocional), Combos,
+  texto do rodapé), Novidades, Promoções (cadastro completo: título, descrição, o que vai
+  incluso, valor, foto, disponível/indisponível e validade inteligente por
+  data de início/fim e dias da semana — o cliente só vê e pede a promoção
+  dentro da validade; também dá para promover um sabor do cardápio), Combos,
   Adicionais, Itens do cardápio e Trocar a senha. Tudo salvo no servidor e
   refletido **na hora** para os clientes. A mesma logomarca aparece no topo
   do cardápio.

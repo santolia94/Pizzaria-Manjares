@@ -58,6 +58,7 @@ async function initDb(){
  `CREATE TABLE IF NOT EXISTS items(id SERIAL PRIMARY KEY,name TEXT,description TEXT,category TEXT,kind TEXT,price_p INTEGER,price_m INTEGER,price_g INTEGER,price_gg INTEGER,price_single INTEGER,promo_p INTEGER,promo_m INTEGER,promo_g INTEGER,promo_gg INTEGER,promo_single INTEGER,is_special INTEGER DEFAULT 0,special_price INTEGER DEFAULT 900,allow_borda INTEGER DEFAULT 1,allow_extras INTEGER DEFAULT 1,available INTEGER DEFAULT 1,photo TEXT,sort_order INTEGER DEFAULT 0)`,
  `CREATE TABLE IF NOT EXISTS extras(id SERIAL PRIMARY KEY,name TEXT,price INTEGER,available INTEGER DEFAULT 1,sort_order INTEGER DEFAULT 0)`,
  `CREATE TABLE IF NOT EXISTS combos(id SERIAL PRIMARY KEY,name TEXT,description TEXT,price INTEGER,available INTEGER DEFAULT 1,photo TEXT,sort_order INTEGER DEFAULT 0)`,
+ `CREATE TABLE IF NOT EXISTS promotions(id SERIAL PRIMARY KEY,title TEXT,description TEXT,includes TEXT,price INTEGER,old_price INTEGER,available INTEGER DEFAULT 1,photo TEXT,starts_on TEXT,ends_on TEXT,weekdays TEXT,sort_order INTEGER DEFAULT 0)`,
  `CREATE TABLE IF NOT EXISTS novidades(id SERIAL PRIMARY KEY,title TEXT,text TEXT,available INTEGER DEFAULT 1,sort_order INTEGER DEFAULT 0)`,
  `CREATE TABLE IF NOT EXISTS auth(id INTEGER PRIMARY KEY,pass_hash TEXT)`,
  `CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,expires BIGINT)`];
@@ -162,6 +163,8 @@ const intOrNull=v=>v===null||v===undefined||v===""?null:Math.max(0,parseInt(v,10
 const boolInt=v=>v?1:0;
 const str=(v,n)=>String(v||"").trim().slice(0,n||200);
 const photoOk=v=>!v||(/^data:image\/(jpeg|png|webp);base64,/.test(v)&&v.length<1800000);
+const dateOrNull=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v||""))?String(v):null;
+const weekdaysCsv=v=>[...new Set((Array.isArray(v)?v:String(v||"").split(",")).filter(x=>x!==""&&x!==null&&x!==undefined).map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<=6))].sort().join(",");
 async function menuData(){
  const s=await db.get("SELECT data FROM settings WHERE id=1");
  const settings=Object.assign({},DEFAULT_SETTINGS,JSON.parse(s.data));
@@ -174,7 +177,10 @@ async function menuData(){
  const extras=(await db.all("SELECT * FROM extras ORDER BY sort_order,id")).map(r=>({id:r.id,name:r.name,price:r.price,available:!!r.available}));
  const combos=(await db.all("SELECT * FROM combos ORDER BY sort_order,id")).map(r=>({id:r.id,name:r.name,description:r.description,price:r.price,available:!!r.available,photo:r.photo}));
  const novidades=(await db.all("SELECT * FROM novidades ORDER BY sort_order,id")).map(r=>({id:r.id,title:r.title,text:r.text,available:!!r.available}));
- return{settings,items,extras,combos,novidades};
+ const promocoes=(await db.all("SELECT * FROM promotions ORDER BY sort_order,id")).map(r=>({id:r.id,title:r.title,description:r.description,includes:r.includes,
+  price:r.price,oldPrice:r.old_price,available:!!r.available,photo:r.photo,startsOn:r.starts_on,endsOn:r.ends_on,
+  weekdays:String(r.weekdays||"").split(",").filter(x=>x!=="").map(Number).filter(n=>n>=0&&n<=6)}));
+ return{settings,items,extras,combos,novidades,promocoes};
 }
 async function move(table,id,dir){
  const rows=await db.all(`SELECT id FROM ${table} ORDER BY sort_order,id`);
@@ -252,11 +258,17 @@ const server=http.createServer(async(req,res)=>{
   const crud={
    extra:{table:"extras",cols:["name","price","available"],vals:b=>[str(b.name,80),intOrNull(b.price)??0,boolInt(b.available)]},
    combo:{table:"combos",cols:["name","description","price","available"],vals:b=>[str(b.name,80),str(b.description,300),intOrNull(b.price)??0,boolInt(b.available)],photo:true},
+   promocao:{table:"promotions",cols:["title","description","includes","price","old_price","available","starts_on","ends_on","weekdays"],
+    vals:b=>[str(b.title,100),str(b.description,400),str(b.includes,400),intOrNull(b.price)??0,intOrNull(b.oldPrice),boolInt(b.available),dateOrNull(b.startsOn),dateOrNull(b.endsOn),weekdaysCsv(b.weekdays)],photo:true},
    novidade:{table:"novidades",cols:["title","text","available"],vals:b=>[str(b.title,100),str(b.text,600),boolInt(b.available)]}};
   for(const[key,cfg]of Object.entries(crud)){
    if(p===`/api/${key}`&&req.method==="POST"){
     const vals=cfg.vals(body);
     if(!vals[0])return send(res,400,{error:"Preencha o nome/título."});
+    if(key==="promocao"){
+     if(!(vals[3]>0))return send(res,400,{error:"Informe o valor da promoção."});
+     if(vals[6]&&vals[7]&&vals[7]<vals[6])return send(res,400,{error:"A data final da promoção é antes da data inicial."});
+    }
     if(cfg.photo&&body.photo!==undefined&&!photoOk(body.photo))return send(res,400,{error:"Foto inválida ou grande demais."});
     if(body.id){
      await db.run(`UPDATE ${cfg.table} SET ${cfg.cols.map(c=>c+"=?").join(",")} WHERE id=?`,[...vals,body.id]);
