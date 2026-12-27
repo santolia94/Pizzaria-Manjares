@@ -29,6 +29,7 @@ h1{text-align:center;margin:4px 0;font-size:1.7rem}.center{text-align:center}.mu
 .item img{width:72px;height:72px;border-radius:12px;object-fit:cover;background:var(--line)}
 .item .ph{width:72px;height:72px;border-radius:12px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex:none}
 .item b{display:block}.price{color:var(--c);font-weight:800}.old{text-decoration:line-through;color:var(--mut);font-weight:400;font-size:.85rem}
+.sizes{display:block;margin-top:4px;line-height:1.55}.sizes span{display:block;white-space:nowrap}
 .badge{background:var(--c);color:#fff;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:700}
 .add{margin-left:auto;background:var(--c);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;flex:none}
 .bagbar{position:fixed;left:12px;right:12px;bottom:12px;max-width:736px;margin:auto;background:var(--c);color:#fff;border:0;border-radius:16px;padding:16px;font-weight:800;display:flex;justify-content:space-between;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:20}
@@ -89,6 +90,7 @@ function render(){
   app.innerHTML=`${logoHtml()}<h1>${esc(s.name)}</h1>
   <p class="center mut">${esc(s.hours)}<br>Entrega em Floriano-PI (${money(s.feeFloriano)}) e Barão de Grajaú-MA (${money(s.feeBarao)})</p>
   <p class="center">${openBadge()}</p>
+  <p class="center mut">WhatsApp: (89) 99413-3774 · (89) 99468-0095<br>Pagamento: ${esc(s.paymentText||"Pix, débito, crédito (com acréscimo) ou espécie")}<br>P 25 cm (1 sabor) · M 30 cm (até 2) · G 35 cm (até 3) · GG 40 cm (até 4)</p>
   ${s.notice?`<p class="center"><b>${esc(s.notice)}</b></p>`:""}
   <button class="opt" onclick="go('cardapio')"><span class="ic">🍕</span><span><b>Cardápio</b><span>Faça seu pedido</span></span></button>
   <button class="opt" onclick="go('novidades')"><span class="ic">✨</span><span><b>Novidades</b><span>Conheça as novidades da nossa pizzaria</span></span></button>
@@ -118,10 +120,10 @@ function render(){
 function priceLabel(it){
  if(it.kind==="single"){const p=it.promoSingle??it.priceSingle;
   return (it.promoSingle!=null?`<span class="old">${money(it.priceSingle)}</span> `:"")+money(p);}
- const parts=[["P",it.promoP??it.priceP],["M",it.promoM??it.priceM],["G",it.promoG??it.priceG]].filter(x=>x[1]!=null);
- return parts.map(x=>x[0]+" "+money(x[1])).join(" · ");
+ const parts=[["P",it.promoP??it.priceP],["M",it.promoM??it.priceM],["G",it.promoG??it.priceG],["GG",it.promoGG??it.priceGG]].filter(x=>x[1]!=null);
+ return `<span class="sizes">${parts.map(x=>`<span>${x[0]} — ${money(x[1])}</span>`).join("")}</span>`;
 }
-function isPromo(it){return it.promoP!=null||it.promoM!=null||it.promoG!=null||it.promoSingle!=null;}
+function isPromo(it){return it.promoP!=null||it.promoM!=null||it.promoG!=null||it.promoGG!=null||it.promoSingle!=null;}
 function renderMenu(onlyPromo){
  let items=D.items.filter(i=>i.available&&(!onlyPromo||isPromo(i)));
  const q=($("#search")?.value||"").toLowerCase();
@@ -130,26 +132,43 @@ function renderMenu(onlyPromo){
   (onlyPromo?"":`<input class="search" id="search" placeholder="Buscar sabor…" value="${esc(q)}" oninput="renderMenu(false);const s=$('#search');s.focus();s.setSelectionRange(s.value.length,s.value.length)">`)+
   (items.length?cats.map(cat=>`<h3 class="cat">${esc(cat)}</h3>`+items.filter(i=>i.category===cat&&i.name.toLowerCase().includes(q)).map(it=>`
    <div class="item">${it.photo?`<img src="${it.photo}" alt="">`:`<div class="ph">🍕</div>`}
-   <div><b>${esc(it.name)} ${isPromo(it)?'<span class="badge">PROMOÇÃO</span>':""}</b>
+   <div><b>${esc(it.name)} ${isPromo(it)?'<span class="badge">PROMOÇÃO</span>':""} ${it.isSpecial?'<span class="badge">ESPECIAL +'+money(it.specialPrice??900)+'</span>':""}</b>
    <span class="mut">${esc(it.description)}</span><br><span class="price">${priceLabel(it)}</span></div>
    <button class="add" onclick="openItem(${it.id})">Adicionar</button></div>`).join("")).join("")
   :`<p class="center mut">${onlyPromo?"Nenhuma promoção ativa no momento.":"Nada por aqui ainda."}</p>`)+footer()+bagBar();
 }
 function go(v){view=v;render();}
 function setTheme(t){theme=t;document.body.dataset.theme=t;localStorage.setItem("manjares-theme",t);render();}
-let cur=null,curSize="M",curQty=1;
-function openItem(id){cur=D.items.find(i=>i.id===id);curSize=cur.kind==="pizza"?"M":null;curQty=1;drawItem();}
-function sizePrice(it,size){const map={P:[it.promoP,it.priceP],M:[it.promoM,it.priceM],G:[it.promoG,it.priceG]};
+let cur=null,curSize="M",curQty=1,curFlavors=new Set(),curBorda=false,curExtras=new Set(),curObs="";
+const MAX_FLAVORS={P:1,M:2,G:3,GG:4};
+function openItem(id){cur=D.items.find(i=>i.id===id);curSize=cur.kind==="pizza"?"M":null;curQty=1;curFlavors=new Set([cur.id]);curBorda=false;curExtras=new Set();curObs="";drawItem();}
+function sizePrice(it,size){const map={P:[it.promoP,it.priceP],M:[it.promoM,it.priceM],G:[it.promoG,it.priceG],GG:[it.promoGG,it.priceGG]};
  if(it.kind==="single")return it.promoSingle??it.priceSingle;const[a,b]=map[size];return a??b;}
+function flavorItems(){return [...curFlavors].map(id=>D.items.find(i=>i.id===id)).filter(Boolean);}
+function specialExtra(){const sp=flavorItems().filter(i=>i.isSpecial);return sp.length?Math.max(...sp.map(i=>i.specialPrice??900)):0;}
+function toggleFlavor(id,on){
+ const max=MAX_FLAVORS[curSize]||1;
+ if(on){if(curFlavors.size>=max){toast("A pizza "+curSize+" aceita até "+max+" sabor(es).");drawItem();return;}curFlavors.add(id);}
+ else{if(curFlavors.size<=1){toast("Escolha pelo menos 1 sabor.");drawItem();return;}curFlavors.delete(id);}
+ drawItem();
+}
+function setSize(sz){curSize=sz;const max=MAX_FLAVORS[sz]||1;
+ while(curFlavors.size>max){const arr=[...curFlavors];curFlavors.delete(arr[arr.length-1]);}
+ if(!curFlavors.size)curFlavors.add(cur.id);drawItem();}
 function drawItem(){
  const it=cur,extras=D.extras.filter(e=>e.available);
+ const maxF=it.kind==="pizza"?(MAX_FLAVORS[curSize]||1):1;
+ const flavors=D.items.filter(i=>i.available&&i.kind==="pizza");
  $("#panel").innerHTML=`<h2>${esc(it.name)}</h2><p class="mut">${esc(it.description)}</p>
- ${it.kind==="pizza"?`<label>Tamanho</label><div class="row">${["P","M","G"].map(s=>
-  `<button class="chip ${curSize===s?"sel":""}" onclick="curSize='${s}';drawItem()">${s}<br>${money(sizePrice(it,s))}</button>`).join("")}</div>`:""}
- ${it.allowBorda?`<div class="check"><input type="checkbox" id="borda" onchange="drawTotal()"><span>Borda recheada (+${money(D.settings.bordaPrice)})</span></div>`:""}
+ ${it.kind==="pizza"?`<label>Tamanho</label><div class="row">${["P","M","G","GG"].filter(sz=>sizePrice(it,sz)!=null).map(sz=>
+  `<button class="chip ${curSize===sz?"sel":""}" onclick="setSize('${sz}')">${sz} · ${{P:25,M:30,G:35,GG:40}[sz]} cm<br>${money(sizePrice(it,sz))}<br><span class="mini">até ${MAX_FLAVORS[sz]} sabor(es)</span></button>`).join("")}</div>
+ <label>Sabores — escolha até ${maxF} (${curFlavors.size}/${maxF})</label>
+ <p class="mini">Preço pelo tamanho; misturar sabores não muda o preço. Se entrar sabor especial, soma o acréscimo uma única vez por pizza.</p>
+ ${flavors.map(f=>`<div class="check"><input type="checkbox" ${curFlavors.has(f.id)?"checked":""} onchange="toggleFlavor(${f.id},this.checked)"><span>${esc(f.name)}${f.isSpecial?" <b>(especial)</b>":""}</span></div>`).join("")}`:""}
+ ${it.allowBorda?`<div class="check"><input type="checkbox" id="borda" ${curBorda?"checked":""} onchange="curBorda=this.checked;drawTotal()"><span>Borda recheada (+${money(D.settings.bordaPrice)})</span></div>`:""}
  ${it.allowExtras&&extras.length?`<label>Adicionais</label>`+extras.map(e=>
-  `<div class="check"><input type="checkbox" class="extra" value="${e.id}" onchange="drawTotal()"><span>${esc(e.name)} (+${money(e.price)})</span></div>`).join(""):""}
- <label>Observação</label><input id="obs" placeholder="Ex.: sem cebola">
+  `<div class="check"><input type="checkbox" class="extra" value="${e.id}" ${curExtras.has(e.id)?"checked":""} onchange="this.checked?curExtras.add(${e.id}):curExtras.delete(${e.id});drawTotal()"><span>${esc(e.name)} (+${money(e.price)})</span></div>`).join(""):""}
+ <label>Observação</label><input id="obs" placeholder="Ex.: sem cebola" value="${esc(curObs)}" oninput="curObs=this.value">
  <label>Quantidade</label><div class="qty"><button onclick="curQty=Math.max(1,curQty-1);drawItem()">−</button><b>${curQty}</b>
  <button onclick="curQty++;drawItem()">+</button></div>
  <button class="primary" id="addbtn" onclick="confirmItem()"></button>
@@ -157,18 +176,25 @@ function drawItem(){
  $("#sheet").classList.add("open");drawTotal();
 }
 function itemUnit(){let u=sizePrice(cur,curSize);
- if($("#borda")?.checked)u+=D.settings.bordaPrice;
- document.querySelectorAll(".extra:checked").forEach(c=>{const e=D.extras.find(x=>x.id==c.value);if(e)u+=e.price;});
+ if(cur.kind==="pizza")u+=specialExtra();
+ if(curBorda)u+=D.settings.bordaPrice;
+ curExtras.forEach(id=>{const e=D.extras.find(x=>x.id===id);if(e)u+=e.price;});
  return u;}
 function drawTotal(){const b=$("#addbtn");if(b)b.textContent=`Adicionar ao pedido · ${money(itemUnit()*curQty)}`;}
 function confirmItem(){
- const extras=[...document.querySelectorAll(".extra:checked")].map(c=>D.extras.find(x=>x.id==c.value).name);
- const parts=[cur.name+(curSize?" "+curSize:"")];
- if($("#borda")?.checked)parts.push("borda recheada");
+ const extras=[...curExtras].map(id=>D.extras.find(x=>x.id===id)?.name).filter(Boolean);
+ let label;
+ if(cur.kind==="pizza"){
+  const fl=flavorItems();
+  label="Pizza "+curSize+" · Sabores: "+fl.map(f=>f.name+(f.isSpecial?" (especial)":"")).join(", ");
+  const se=specialExtra();if(se)label+=" · acréscimo especial (uma vez) "+money(se);
+ }else label=cur.name;
+ const parts=[label];
+ if(curBorda)parts.push("borda recheada");
  if(extras.length)parts.push("adicionais: "+extras.join(", "));
- const obs=$("#obs").value.trim();if(obs)parts.push("obs: "+obs);
+ if(curObs.trim())parts.push("obs: "+curObs.trim());
  bag.push({label:parts.join(" · "),unit:itemUnit(),qty:curQty});
- closeSheet();toast(cur.name+" adicionado ao pedido");render();
+ closeSheet();toast("Pizza adicionada ao pedido");render();
 }
 function addCombo(id){const c=D.combos.find(x=>x.id===id);
  bag.push({label:"Combo "+c.name,unit:c.price,qty:1});toast(c.name+" adicionado ao pedido");render();}
@@ -184,7 +210,7 @@ function openBag(){
   <button class="chip sel" id="cityF" onclick="setCity('Floriano')">Floriano · ${money(D.settings.feeFloriano)}</button>
   <button class="chip" id="cityB" onclick="setCity('Barão de Grajaú')">Barão de Grajaú · ${money(D.settings.feeBarao)}</button></div>
  <label>Endereço</label><input id="caddr" placeholder="Rua, número, bairro">
- <label>Pagamento</label><select id="cpay"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select>
+ <label>Pagamento</label><select id="cpay"><option>Pix</option><option>Débito</option><option>Crédito (com acréscimo)</option><option>Espécie</option></select>
  <p>Subtotal <b>${money(sub)}</b> · Entrega <b id="fee"></b> · Total <b class="price" id="total"></b></p>
  <button class="primary" onclick="checkout()">Finalizar pelo WhatsApp</button>
  <button class="ghost" onclick="closeSheet()">Continuar pedindo</button>`;
@@ -240,7 +266,9 @@ async function renderAdm(){
   <div class="row"><div><label>Taxa Floriano (R$)</label><input id="s-feeF" value="${reais(s.feeFloriano)}"></div>
   <div><label>Taxa Barão de Grajaú (R$)</label><input id="s-feeB" value="${reais(s.feeBarao)}"></div></div>
   <label>Borda recheada (R$)</label><input id="s-borda" value="${reais(s.bordaPrice)}">
-  <label>WhatsApp da pizzaria (com DDD)</label><input id="s-whats" value="${esc(s.whatsapp)}" placeholder="5589999999999">
+  <label>WhatsApp da pizzaria (com DDD)</label><input id="s-whats" value="${esc(s.whatsapp)}" placeholder="5589994133774">
+  <label>Segundo telefone/WhatsApp (com DDD)</label><input id="s-phone2" value="${esc(s.phone2||"")}" placeholder="5589994680095">
+  <label>Formas de pagamento</label><input id="s-payment" value="${esc(s.paymentText||"")}">
   <label>Texto do rodapé (final do site)</label><textarea id="s-footer" rows="3">${esc(s.footerText)}</textarea>
   <label>Texto da página Novidades</label><textarea id="s-novtext" rows="2">${esc(s.novidadesText)}</textarea>
   <button class="primary" onclick="saveShop()">Salvar</button>`)}
@@ -253,7 +281,7 @@ async function renderAdm(){
   `<button class="primary" onclick="Combo.edit(0)">+ Novo combo</button>`)}
  ${sec("Adicionais",listRows(D.extras,e=>`<b>${esc(e.name)}</b> · ${money(e.price)} ${e.available?"":"(indisponível)"}`,"Extra")+
   `<button class="primary" onclick="Extra.edit(0)">+ Novo adicional</button>`)}
- ${sec("Itens do cardápio",listRows(D.items,it=>`<b>${esc(it.name)}</b> <span class="mini">${esc(it.category)}</span> ${it.available?"":"(indisponível)"}`,"Item")+
+ ${sec("Itens do cardápio",listRows(D.items,it=>`<b>${esc(it.name)}</b> <span class="mini">${esc(it.category)}</span>${it.isSpecial?' <span class="badge">ESPECIAL +'+money(it.specialPrice??900)+'</span>':""} ${it.available?"":"(indisponível)"}`,"Item")+
   `<button class="primary" onclick="Item.edit(0)">+ Novo item</button>`)}
  ${sec("Trocar a senha",`<label>Senha atual</label><input id="pw-cur" type="password">
   <label>Senha nova</label><input id="pw-new" type="password">
@@ -272,14 +300,14 @@ async function refresh(){D=await api("/api/menu");renderAdm();}
 async function saveSettings(extra){
  const s=D.settings;
  await api("/api/settings",Object.assign({name:s.name,notice:s.notice,hours:s.hours,isOpen:s.isOpen,
-  feeFloriano:s.feeFloriano,feeBarao:s.feeBarao,bordaPrice:s.bordaPrice,whatsapp:s.whatsapp,
+  feeFloriano:s.feeFloriano,feeBarao:s.feeBarao,bordaPrice:s.bordaPrice,whatsapp:s.whatsapp,phone2:s.phone2,paymentText:s.paymentText,
   footerText:s.footerText,novidadesText:s.novidadesText},extra));
  toast("Salvo!");refresh();
 }
 async function saveShop(){
  try{await saveSettings({name:$("#s-name").value,notice:$("#s-notice").value,hours:$("#s-hours").value,
   isOpen:$("#s-open").checked,feeFloriano:cents($("#s-feeF").value)??0,feeBarao:cents($("#s-feeB").value)??0,
-  bordaPrice:cents($("#s-borda").value)??0,whatsapp:$("#s-whats").value,
+  bordaPrice:cents($("#s-borda").value)??0,whatsapp:$("#s-whats").value,phone2:$("#s-phone2").value,paymentText:$("#s-payment").value,
   footerText:$("#s-footer").value,novidadesText:$("#s-novtext").value});}
  catch(e){toast(e.message);}
 }
@@ -304,12 +332,15 @@ const Item={
   <label>Nome</label><input id="f-name" value="${esc(it.name||"")}">
   <label>Descrição</label><input id="f-desc" value="${esc(it.description||"")}">
   <label>Categoria</label><input id="f-cat" value="${esc(it.category||"Tradicionais")}">
-  <label>Tipo</label><select id="f-kind"><option value="pizza" ${it.kind==="pizza"?"selected":""}>Pizza (P/M/G)</option>
+  <label>Tipo</label><select id="f-kind"><option value="pizza" ${it.kind==="pizza"?"selected":""}>Pizza (P/M/G/GG)</option>
   <option value="single" ${it.kind==="single"?"selected":""}>Preço único</option></select>
   <div class="row"><div><label>P (R$)</label><input id="f-p" value="${reais(it.priceP)}"></div>
   <div><label>M (R$)</label><input id="f-m" value="${reais(it.priceM)}"></div>
   <div><label>G (R$)</label><input id="f-g" value="${reais(it.priceG)}"></div>
+  <div><label>GG (R$)</label><input id="f-gg" value="${reais(it.priceGG)}"></div>
   <div><label>Único (R$)</label><input id="f-s" value="${reais(it.priceSingle)}"></div></div>
+  <div class="check"><input type="checkbox" id="f-special" ${it.isSpecial?"checked":""}><span>Sabor especial (acréscimo uma única vez por pizza)</span></div>
+  <label>Acréscimo do sabor especial (R$)</label><input id="f-special-price" value="${reais(it.specialPrice??900)}">
   <div class="check"><input type="checkbox" id="f-borda" ${it.allowBorda?"checked":""}><span>Oferecer borda recheada neste sabor</span></div>
   <div class="check"><input type="checkbox" id="f-extras" ${it.allowExtras?"checked":""}><span>Oferecer adicionais neste sabor</span></div>
   <div class="check"><input type="checkbox" id="f-avail" ${it.available?"checked":""}><span>Disponível no cardápio</span></div>
@@ -317,7 +348,8 @@ const Item={
   ${it.photo?`<button class="ghost" onclick="editPhoto=null;toast('Foto será removida ao salvar')">Remover foto</button>`:""}`,"Item.save()");},
  async save(){try{await api("/api/item",{id:editId||undefined,name:$("#f-name").value,description:$("#f-desc").value,
    category:$("#f-cat").value,kind:$("#f-kind").value,priceP:cents($("#f-p").value),priceM:cents($("#f-m").value),
-   priceG:cents($("#f-g").value),priceSingle:cents($("#f-s").value),allowBorda:$("#f-borda").checked,
+   priceG:cents($("#f-g").value),priceGG:cents($("#f-gg").value),priceSingle:cents($("#f-s").value),
+   isSpecial:$("#f-special").checked,specialPrice:cents($("#f-special-price").value)??900,allowBorda:$("#f-borda").checked,
    allowExtras:$("#f-extras").checked,available:$("#f-avail").checked,photo:editPhoto});
   closeSheet();toast("Item salvo!");refresh();}catch(e){toast(e.message);}},
  async del(id){if(confirm("Excluir este item?")){await api("/api/item/delete",{id});refresh();}},
@@ -328,10 +360,11 @@ function editPromo(id){editId=id;const it=D.items.find(x=>x.id===id);
  <p class="mini">Preço normal: ${priceLabel(it)}. Deixe vazio para tirar da promoção.</p>
  ${it.kind==="pizza"?`<div class="row"><div><label>Promo P (R$)</label><input id="pr-p" value="${reais(it.promoP)}"></div>
  <div><label>Promo M (R$)</label><input id="pr-m" value="${reais(it.promoM)}"></div>
- <div><label>Promo G (R$)</label><input id="pr-g" value="${reais(it.promoG)}"></div></div>`
+ <div><label>Promo G (R$)</label><input id="pr-g" value="${reais(it.promoG)}"></div>
+ <div><label>Promo GG (R$)</label><input id="pr-gg" value="${reais(it.promoGG)}"></div></div>`
  :`<label>Preço promocional (R$)</label><input id="pr-s" value="${reais(it.promoSingle)}">`}`,"savePromo()");}
 async function savePromo(){try{await api("/api/promo",{id:editId,
- promoP:cents($("#pr-p")?.value),promoM:cents($("#pr-m")?.value),promoG:cents($("#pr-g")?.value),
+ promoP:cents($("#pr-p")?.value),promoM:cents($("#pr-m")?.value),promoG:cents($("#pr-g")?.value),promoGG:cents($("#pr-gg")?.value),
  promoSingle:cents($("#pr-s")?.value)});closeSheet();toast("Promoção salva!");refresh();}catch(e){toast(e.message);}}
 function makeCrud(key,arrName,fields){
  return{

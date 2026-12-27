@@ -9,28 +9,53 @@ if(!INDEX_PATH)throw new Error("index.html nao encontrado (nem em public/, nem n
 const INDEX=fs.readFileSync(INDEX_PATH);
 const sha=s=>crypto.createHash("sha256").update(String(s)).digest("hex");
 const now=()=>Date.now();
-const DEFAULT_SETTINGS={name:"Pizzaria Manjares",notice:"",hours:"Todos os dias, das 18h às 23h",isOpen:true,feeFloriano:500,feeBarao:800,bordaPrice:800,whatsapp:"",logo:null,footerText:"Pizzaria Manjares\nEntrega em Floriano-PI e Barão de Grajaú-MA · Todos os dias, das 18h às 23h\nMonte seu pedido aqui e finalize pelo WhatsApp.",novidadesText:""};
+const DEFAULT_FOOTER="Pizzaria Manjares Delivery\nEntrega em Floriano-PI (R$ 7,00) e Barão de Grajaú-MA (R$ 9,00) · Todos os dias, das 18h às 23h\nWhatsApp: (89) 99413-3774 · (89) 99468-0095\nPagamento: Pix, débito, crédito (com acréscimo) ou espécie.\nMonte seu pedido aqui e finalize pelo WhatsApp.";
+const DEFAULT_SETTINGS={name:"Pizzaria Manjares",notice:"",hours:"Todos os dias, das 18h às 23h",isOpen:true,feeFloriano:700,feeBarao:900,bordaPrice:800,whatsapp:"5589994133774",phone2:"5589994680095",paymentText:"Pix, débito, crédito (com acréscimo) ou espécie",logo:null,footerText:DEFAULT_FOOTER,novidadesText:"",menuVersion:2};
 const SEED_ITEMS=[
-["Mussarela","Molho de tomate, mussarela e orégano","Tradicionais","pizza",3000,4000,5000,null,1,1],
-["Calabresa","Molho de tomate, mussarela, calabresa fatiada, cebola e orégano","Tradicionais","pizza",3200,4200,5200,null,1,1],
-["Portuguesa","Molho de tomate, mussarela, presunto, ovo cozido, cebola, pimentão e azeitona","Tradicionais","pizza",3400,4500,5500,null,1,1],
-["Frango com Catupiry","Molho de tomate, mussarela, frango desfiado e catupiry","Tradicionais","pizza",3500,4600,5600,null,1,1],
-["Marguerita","Molho de tomate, mussarela, tomate em rodelas e manjericão fresco","Tradicionais","pizza",3200,4200,5200,null,1,1],
-["Napolitana","Molho de tomate, mussarela, tomate, parmesão e orégano","Tradicionais","pizza",3200,4200,5200,null,1,1],
-["Quatro Queijos","Molho de tomate, mussarela, catupiry, parmesão e gorgonzola","Especiais","pizza",3800,5000,6000,null,1,1],
-["Bacon","Molho de tomate, mussarela, bacon crocante e orégano","Especiais","pizza",3800,5000,6000,null,1,1],
-["Carne de Sol com Catupiry","Molho de tomate, mussarela, carne de sol desfiada, catupiry e cebola roxa","Especiais","pizza",4000,5200,6200,null,1,1],
-["Baiana","Molho de tomate, mussarela, calabresa, pimenta, cebola e orégano","Especiais","pizza",3600,4700,5700,null,1,1],
-["Chocolate com Morango","Chocolate ao leite e morangos frescos","Doces","pizza",3400,4400,5400,null,1,1],
-["Banana com Canela","Banana fatiada, açúcar, canela e leite condensado","Doces","pizza",3000,4000,5000,null,1,1],
-["Coca-Cola 2L","Garrafa de 2 litros, gelada","Bebidas","single",null,null,null,1400,0,0],
-["Guaraná 2L","Garrafa de 2 litros, gelada","Bebidas","single",null,null,null,1200,0,0],
-["Água Mineral 500ml","Garrafa de 500ml, gelada","Bebidas","single",null,null,null,400,0,0]];
+["3 Queijos","3 queijos e orégano.","Sabores","pizza",3000,4000,5000,7000,null,1,1,0],
+["Marguerita","Queijo, tomate e manjericão.","Sabores","pizza",3000,4000,5000,7000,null,1,1,0],
+["Frango com Catupiry","Queijo, frango desfiado e catupiry.","Sabores","pizza",3000,4000,5000,7000,null,1,1,0],
+["Alho e Óleo","Queijo, azeite de oliva e alho.","Sabores","pizza",3000,4000,5000,7000,null,1,1,0],
+["Frango com Palhas","Queijo, frango e batata palito.","Sabores","pizza",3000,4000,5000,7000,null,1,1,0],
+["Presunto e Queijo","Queijo, presunto e orégano.","Sabores","pizza",3000,4000,5000,7000,null,1,1,0],
+["Portuguesa","Queijo, presunto, ovo, cebola e pimentão.","Sabores","pizza",3000,4000,5000,7000,null,1,1,0],
+["Napolitana","Queijo, tomate e catupiry.","Sabores","pizza",3000,4000,5000,7000,null,1,1,0],
+["Bauru","Queijo, presunto e tomate.","Sabores","pizza",3000,4000,5000,7000,null,1,1,0],
+["Caipira","Queijo, frango desfiado, ovo e milho.","Sabores","pizza",3000,4000,5000,7000,null,1,1,0],
+["Vegetariana","Queijo, tomate, cebola, pimentão e milho.","Sabores","pizza",3000,4000,5000,7000,null,1,1,0],
+["Baiana","Queijo, calabresa, cebola e pimenta calabresa.","Sabores","pizza",3000,4000,5000,7000,null,1,1,0],
+["Frango","Queijo e frango desfiado.","Sabores","pizza",3000,4000,5000,7000,null,1,1,0],
+["Queijo","Queijo e orégano.","Sabores","pizza",3000,4000,5000,7000,null,1,1,0],
+["Calabresa","Queijo e calabresa.","Sabores","pizza",3000,4000,5000,7000,null,1,1,0],
+["Mexicana","Queijo, presunto, calabresa, ovo, milho, pimentão e molho picante.","Sabores","pizza",3000,4000,5000,7000,null,1,1,0],
+["Strogonoff de Frango","Queijo, frango, molho de strogonoff e batata palha.","Especiais","pizza",3000,4000,5000,7000,null,1,1,1],
+["Nordestina","Queijo, carne de sol e cebola.","Especiais","pizza",3000,4000,5000,7000,null,1,1,1]];
+/* Itens fictícios das versões anteriores: só são removidos na migração se
+   estiverem exatamente como vieram (sem foto/promoção e sem edição do Arthur).
+   Qualquer item criado ou editado por ele é preservado. */
+const OLD_SEED={
+"mussarela":["Molho de tomate, mussarela e orégano",3000,4000,5000],
+"calabresa":["Molho de tomate, mussarela, calabresa fatiada, cebola e orégano",3200,4200,5200],
+"portuguesa":["Molho de tomate, mussarela, presunto, ovo cozido, cebola, pimentão e azeitona",3400,4500,5500],
+"frango com catupiry":["Molho de tomate, mussarela, frango desfiado e catupiry",3500,4600,5600],
+"marguerita":["Molho de tomate, mussarela, tomate em rodelas e manjericão fresco",3200,4200,5200],
+"napolitana":["Molho de tomate, mussarela, tomate, parmesão e orégano",3200,4200,5200],
+"quatro queijos":["Molho de tomate, mussarela, catupiry, parmesão e gorgonzola",3800,5000,6000],
+"bacon":["Molho de tomate, mussarela, bacon crocante e orégano",3800,5000,6000],
+"carne de sol com catupiry":["Molho de tomate, mussarela, carne de sol desfiada, catupiry e cebola roxa",4000,5200,6200],
+"baiana":["Molho de tomate, mussarela, calabresa, pimenta, cebola e orégano",3600,4700,5700],
+"chocolate com morango":["Chocolate ao leite e morangos frescos",3400,4400,5400],
+"banana com canela":["Banana fatiada, açúcar, canela e leite condensado",3000,4000,5000],
+"estrogonofe de frango":["Molho de tomate, mussarela e estrogonofe de frango",4000,5200,6200],
+"nordestina":["Molho de tomate, mussarela, carne de sol, queijo coalho e cebola roxa",4000,5200,6200]};
+const OLD_SINGLE={"coca-cola 2l":["Garrafa de 2 litros, gelada",1400],"guaraná 2l":["Garrafa de 2 litros, gelada",1200],"água mineral 500ml":["Garrafa de 500ml, gelada",400]};
+const OLD_FOOTER="Pizzaria Manjares\nEntrega em Floriano-PI e Barão de Grajaú-MA · Todos os dias, das 18h às 23h\nMonte seu pedido aqui e finalize pelo WhatsApp.";
+const normName=s=>String(s||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 let db;
 async function initDb(){
  const schema=[
  `CREATE TABLE IF NOT EXISTS settings(id INTEGER PRIMARY KEY,data TEXT)`,
- `CREATE TABLE IF NOT EXISTS items(id SERIAL PRIMARY KEY,name TEXT,description TEXT,category TEXT,kind TEXT,price_p INTEGER,price_m INTEGER,price_g INTEGER,price_single INTEGER,promo_p INTEGER,promo_m INTEGER,promo_g INTEGER,promo_single INTEGER,allow_borda INTEGER DEFAULT 1,allow_extras INTEGER DEFAULT 1,available INTEGER DEFAULT 1,photo TEXT,sort_order INTEGER DEFAULT 0)`,
+ `CREATE TABLE IF NOT EXISTS items(id SERIAL PRIMARY KEY,name TEXT,description TEXT,category TEXT,kind TEXT,price_p INTEGER,price_m INTEGER,price_g INTEGER,price_gg INTEGER,price_single INTEGER,promo_p INTEGER,promo_m INTEGER,promo_g INTEGER,promo_gg INTEGER,promo_single INTEGER,is_special INTEGER DEFAULT 0,special_price INTEGER DEFAULT 900,allow_borda INTEGER DEFAULT 1,allow_extras INTEGER DEFAULT 1,available INTEGER DEFAULT 1,photo TEXT,sort_order INTEGER DEFAULT 0)`,
  `CREATE TABLE IF NOT EXISTS extras(id SERIAL PRIMARY KEY,name TEXT,price INTEGER,available INTEGER DEFAULT 1,sort_order INTEGER DEFAULT 0)`,
  `CREATE TABLE IF NOT EXISTS combos(id SERIAL PRIMARY KEY,name TEXT,description TEXT,price INTEGER,available INTEGER DEFAULT 1,photo TEXT,sort_order INTEGER DEFAULT 0)`,
  `CREATE TABLE IF NOT EXISTS novidades(id SERIAL PRIMARY KEY,title TEXT,text TEXT,available INTEGER DEFAULT 1,sort_order INTEGER DEFAULT 0)`,
@@ -55,13 +80,67 @@ async function initDb(){
       ret:""};
  }
  for(const s of schema)await db.run(s);
+ for(const col of ["price_gg INTEGER","promo_gg INTEGER","is_special INTEGER DEFAULT 0","special_price INTEGER DEFAULT 900"]){
+  try{await db.run(`ALTER TABLE items ADD COLUMN ${col}`);}catch(e){/* coluna ja existe */}}
+ try{await db.run("UPDATE items SET is_special=1 WHERE lower(name) IN ('estrogonofe de frango','nordestina')");}catch(e){}
+ try{await db.run("UPDATE items SET special_price=900 WHERE special_price IS NULL");}catch(e){}
  if(!(await db.get("SELECT id FROM settings WHERE id=1")))
   await db.run("INSERT INTO settings(id,data) VALUES(1,?)",[JSON.stringify(DEFAULT_SETTINGS)]);
  if(!(await db.get("SELECT id FROM items LIMIT 1"))){
   let i=0;
   for(const it of SEED_ITEMS)
-   await db.run(`INSERT INTO items(name,description,category,kind,price_p,price_m,price_g,price_single,allow_borda,allow_extras,available,sort_order) VALUES(?,?,?,?,?,?,?,?,?,?,1,?)`,
-    [it[0],it[1],it[2],it[3],it[4],it[5],it[6],it[7],it[8],it[9],i++]);
+   await db.run(`INSERT INTO items(name,description,category,kind,price_p,price_m,price_g,price_gg,price_single,allow_borda,allow_extras,is_special,special_price,available,sort_order) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,900,1,?)`,
+    [it[0],it[1],it[2],it[3],it[4],it[5],it[6],it[7],it[8],it[9],it[10],it[11]||0,i++]);
+ }
+ /* Migração única para o cardápio real (menuVersion 2), sem duplicar e sem
+    apagar cadastros do Arthur: atualiza só o que ainda está como veio de
+    fábrica; o que ele editou/criou (foto, preço, texto, logo, taxas etc.) fica. */
+ const sRow=await db.get("SELECT data FROM settings WHERE id=1");
+ const sData=sRow?JSON.parse(sRow.data):{};
+ if((sData.menuVersion||0)<2){
+  const next=Object.assign({},DEFAULT_SETTINGS,sData);
+  if(next.feeFloriano===500)next.feeFloriano=700;
+  if(next.feeBarao===800)next.feeBarao=900;
+  if(!next.whatsapp)next.whatsapp="5589994133774";
+  if(!next.phone2)next.phone2="5589994680095";
+  if(!next.paymentText)next.paymentText=DEFAULT_SETTINGS.paymentText;
+  if(!next.footerText||next.footerText===OLD_FOOTER)next.footerText=DEFAULT_FOOTER;
+  next.menuVersion=2;
+  await db.run("UPDATE settings SET data=? WHERE id=1",[JSON.stringify(next)]);
+  const rows=await db.all("SELECT * FROM items ORDER BY sort_order,id");
+  const byNorm={};for(const r of rows)byNorm[normName(r.name)]=r;
+  const realNorms=new Set(SEED_ITEMS.map(it=>normName(it[0])));
+  let order=0;
+  for(const it of SEED_ITEMS){
+   const key=normName(it[0]);
+   let r=byNorm[key];
+   if(!r&&key==="strogonoff de frango")r=byNorm["estrogonofe de frango"];
+   if(!r){
+    await db.run(`INSERT INTO items(name,description,category,kind,price_p,price_m,price_g,price_gg,price_single,allow_borda,allow_extras,is_special,special_price,available,sort_order) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,900,1,?)`,
+     [it[0],it[1],it[2],it[3],it[4],it[5],it[6],it[7],it[8],it[9],it[10],it[11]||0,order]);
+   }else{
+    const old=OLD_SEED[normName(r.name)];
+    const untouchedDesc=!r.description||(old&&r.description===old[0]);
+    const price=(cur,oldV,real)=>cur==null||(old&&cur===oldV)?real:cur;
+    await db.run("UPDATE items SET name=?,description=?,category=?,price_p=?,price_m=?,price_g=?,price_gg=?,is_special=?,special_price=?,sort_order=? WHERE id=?",
+     [it[0],untouchedDesc?it[1]:r.description,(old||!r.category)?it[2]:r.category,
+      price(r.price_p,old&&old[1],it[4]),price(r.price_m,old&&old[2],it[5]),
+      price(r.price_g,old&&old[3],it[6]),r.price_gg==null?it[7]:r.price_gg,
+      it[11]?1:(r.is_special?1:0),it[11]?900:(r.special_price==null?900:r.special_price),order,r.id]);
+   }
+   order++;
+  }
+  /* Remove só os fictícios intocados que não estão no cardápio real. */
+  for(const r of rows){
+   const key=normName(r.name);
+   if(realNorms.has(key)||key==="estrogonofe de frango")continue;
+   const old=OLD_SEED[key],oldS=OLD_SINGLE[key];
+   const untouched=!r.photo&&r.promo_p==null&&r.promo_m==null&&r.promo_g==null&&r.promo_gg==null&&r.promo_single==null&&
+    ((old&&r.description===old[0]&&r.price_p===old[1]&&r.price_m===old[2]&&r.price_g===old[3])||
+     (oldS&&r.description===oldS[0]&&r.price_single===oldS[1]));
+   if(untouched)await db.run("DELETE FROM items WHERE id=?",[r.id]);
+   else await db.run("UPDATE items SET sort_order=? WHERE id=?",[100+(r.sort_order||0),r.id]);
+  }
  }
 }
 function hashPass(pass){const salt=crypto.randomBytes(16).toString("hex");return salt+":"+crypto.scryptSync(pass,salt,64).toString("hex");}
@@ -88,8 +167,9 @@ async function menuData(){
  const settings=Object.assign({},DEFAULT_SETTINGS,JSON.parse(s.data));
  const items=(await db.all("SELECT * FROM items ORDER BY sort_order,id")).map(r=>({
   id:r.id,name:r.name,description:r.description,category:r.category,kind:r.kind,
-  priceP:r.price_p,priceM:r.price_m,priceG:r.price_g,priceSingle:r.price_single,
-  promoP:r.promo_p,promoM:r.promo_m,promoG:r.promo_g,promoSingle:r.promo_single,
+  priceP:r.price_p,priceM:r.price_m,priceG:r.price_g,priceGG:r.price_gg,priceSingle:r.price_single,
+  promoP:r.promo_p,promoM:r.promo_m,promoG:r.promo_g,promoGG:r.promo_gg,promoSingle:r.promo_single,
+  isSpecial:!!r.is_special,specialPrice:r.special_price==null?900:r.special_price,
   allowBorda:!!r.allow_borda,allowExtras:!!r.allow_extras,available:!!r.available,photo:r.photo,sortOrder:r.sort_order}));
  const extras=(await db.all("SELECT * FROM extras ORDER BY sort_order,id")).map(r=>({id:r.id,name:r.name,price:r.price,available:!!r.available}));
  const combos=(await db.all("SELECT * FROM combos ORDER BY sort_order,id")).map(r=>({id:r.id,name:r.name,description:r.description,price:r.price,available:!!r.available,photo:r.photo}));
@@ -142,6 +222,8 @@ const server=http.createServer(async(req,res)=>{
     name:str(body.name,80)||cur.name,notice:str(body.notice,300),hours:str(body.hours,120),
     isOpen:!!body.isOpen,feeFloriano:intOrNull(body.feeFloriano)??0,feeBarao:intOrNull(body.feeBarao)??0,
     bordaPrice:intOrNull(body.bordaPrice)??0,whatsapp:String(body.whatsapp||"").replace(/\D/g,"").slice(0,15),
+    phone2:body.phone2===undefined?(cur.phone2||""):String(body.phone2||"").replace(/\D/g,"").slice(0,15),
+    paymentText:body.paymentText===undefined?(cur.paymentText||""):str(body.paymentText,200),
     footerText:str(body.footerText,600),novidadesText:str(body.novidadesText,600)});
    if(body.logo!==undefined){if(!photoOk(body.logo))return send(res,400,{error:"Imagem inválida ou grande demais."});next.logo=body.logo||null;}
    await db.run("UPDATE settings SET data=? WHERE id=1",[JSON.stringify(next)]);
@@ -150,22 +232,22 @@ const server=http.createServer(async(req,res)=>{
    if(!str(body.name,80))return send(res,400,{error:"Dê um nome ao item."});
    if(body.photo!==undefined&&!photoOk(body.photo))return send(res,400,{error:"Foto inválida ou grande demais."});
    const vals=[str(body.name,80),str(body.description,300),str(body.category,60)||"Cardápio",
-    body.kind==="single"?"single":"pizza",intOrNull(body.priceP),intOrNull(body.priceM),intOrNull(body.priceG),
-    intOrNull(body.priceSingle),boolInt(body.allowBorda),boolInt(body.allowExtras),boolInt(body.available)];
+    body.kind==="single"?"single":"pizza",intOrNull(body.priceP),intOrNull(body.priceM),intOrNull(body.priceG),intOrNull(body.priceGG),
+    intOrNull(body.priceSingle),boolInt(body.isSpecial),intOrNull(body.specialPrice)??900,boolInt(body.allowBorda),boolInt(body.allowExtras),boolInt(body.available)];
    if(body.id){
-    await db.run("UPDATE items SET name=?,description=?,category=?,kind=?,price_p=?,price_m=?,price_g=?,price_single=?,allow_borda=?,allow_extras=?,available=? WHERE id=?",[...vals,body.id]);
+    await db.run("UPDATE items SET name=?,description=?,category=?,kind=?,price_p=?,price_m=?,price_g=?,price_gg=?,price_single=?,is_special=?,special_price=?,allow_borda=?,allow_extras=?,available=? WHERE id=?",[...vals,body.id]);
     if(body.photo!==undefined)await db.run("UPDATE items SET photo=? WHERE id=?",[body.photo||null,body.id]);
    }else{
     const max=await db.get("SELECT MAX(sort_order) AS m FROM items");
-    const r=await db.run(`INSERT INTO items(name,description,category,kind,price_p,price_m,price_g,price_single,allow_borda,allow_extras,available,photo,sort_order) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)${db.ret}`,
+    const r=await db.run(`INSERT INTO items(name,description,category,kind,price_p,price_m,price_g,price_gg,price_single,is_special,special_price,allow_borda,allow_extras,available,photo,sort_order) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)${db.ret}`,
      [...vals,body.photo||null,(max&&max.m!=null?max.m+1:0)]);
     return send(res,200,{ok:true,id:r.lastId});}
    return send(res,200,{ok:true});}
   if(p==="/api/item/delete"&&req.method==="POST"){await db.run("DELETE FROM items WHERE id=?",[body.id]);return send(res,200,{ok:true});}
   if(p==="/api/item/move"&&req.method==="POST"){await move("items",body.id,body.dir<0?-1:1);return send(res,200,{ok:true});}
   if(p==="/api/promo"&&req.method==="POST"){
-   await db.run("UPDATE items SET promo_p=?,promo_m=?,promo_g=?,promo_single=? WHERE id=?",
-    [intOrNull(body.promoP),intOrNull(body.promoM),intOrNull(body.promoG),intOrNull(body.promoSingle),body.id]);
+   await db.run("UPDATE items SET promo_p=?,promo_m=?,promo_g=?,promo_gg=?,promo_single=? WHERE id=?",
+    [intOrNull(body.promoP),intOrNull(body.promoM),intOrNull(body.promoG),intOrNull(body.promoGG),intOrNull(body.promoSingle),body.id]);
    return send(res,200,{ok:true});}
   const crud={
    extra:{table:"extras",cols:["name","price","available"],vals:b=>[str(b.name,80),intOrNull(b.price)??0,boolInt(b.available)]},

@@ -6,7 +6,7 @@ Este pacote é o site completo da **Pizzaria Manjares**, pronto para hospedar
 O que já vem pronto:
 
 - **Página inicial** com logomarca em círculo (como foto de perfil), horário,
-  locais de entrega com taxas (Floriano R$ 5 · Barão de Grajaú R$ 8) e se está
+  locais de entrega com taxas (Floriano R$ 7 · Barão de Grajaú R$ 9) e se está
   **aberto ou fechado**.
 - Quatro opções: **Cardápio** ("Faça seu pedido"), **Novidades** ("Conheça as
   novidades da nossa pizzaria"), **Promoções** e **Combos** — e a escolha do
@@ -21,9 +21,9 @@ O que já vem pronto:
   Adicionais, Itens do cardápio e Trocar a senha. Tudo salvo no servidor e
   refletido **na hora** para os clientes. A mesma logomarca aparece no topo
   do cardápio.
-- O cardápio inicial é o atual (ainda fictício): troque sabores, preços,
-  logo e WhatsApp no painel. Nenhuma senha vem criada — você cria a sua no
-  primeiro acesso (veja o passo 3).
+- O cardápio já vem com os sabores/preços reais transcritos da imagem
+  (veja o fim deste arquivo); ajuste o que quiser no painel. Nenhuma senha
+  vem criada — você cria a sua no primeiro acesso (veja o passo 3).
 
 ---
 
@@ -103,3 +103,27 @@ Para ninguém criar a senha antes de você, o primeiro acesso pede um
 - `render.yaml` — Blueprint do Render (site + banco, planos free).
 - Rodar local: `npm install && npm start` → <http://localhost:3000>.
   Teste isolado: `DB_PATH=/tmp/manjares-teste.sqlite ADMIN_SETUP_CODE=teste npm start`.
+
+## Sabores por tamanho
+P = 1 sabor, M = até 2, G = até 3, GG = até 4. O preço é pelo tamanho (preencha o preço GG de cada pizza no ADM; sem preço GG, o tamanho GG não aparece para o cliente). Sabor especial soma o acréscimo (padrão R$ 9,00, editável no item no ADM) uma única vez por pizza. Strogonoff de Frango e Nordestina já vêm marcados como especiais.
+
+## Cardápio real (transcrito da imagem, 27/12/2026)
+
+- Sabores: 3 Queijos, Marguerita, Frango com Catupiry, Alho e Óleo, Frango
+  com Palhas, Presunto e Queijo, Portuguesa, Napolitana, Bauru, Caipira,
+  Vegetariana, Baiana, Frango, Queijo, Calabresa e Mexicana — com os
+  ingredientes da imagem. Especiais: Strogonoff de Frango e Nordestina.
+- Preços por tamanho: P (25 cm, 1 sabor) R$ 30,00 · M (30 cm, até 2 sabores)
+  R$ 40,00 · G (35 cm, até 3 sabores) R$ 50,00 · GG (40 cm, até 4 sabores)
+  R$ 70,00. Misturar sabores não muda o preço; sabor especial soma
+  **R$ 9,00 uma única vez por pizza** (mesmo com os dois especiais).
+- Entrega: Floriano R$ 7,00 · Barão de Grajaú R$ 9,00.
+- Pagamento: Pix, débito, crédito (com acréscimo) ou espécie.
+- Telefones/WhatsApp: (89) 99413-3774 e (89) 99468-0095 (o primeiro é o
+  número que recebe o pedido; dá para trocar no ADM).
+- **Atualização de quem já publicou:** baixe o ZIP, extraia e suba **todos**
+  os arquivos de novo no GitHub ("uploading an existing file" → "Commit
+  changes"); o Render republica sozinho. Na primeira subida, o servidor
+  migra o banco existente uma única vez: entra o cardápio real sem duplicar,
+  saem só os itens fictícios intocados, e o que você já cadastrou/editou
+  (logo, fotos, preços, adicionais, combos, senha) é preservado.
