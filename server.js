@@ -4,7 +4,9 @@
    Cardápio, ADM e senha vivem no servidor. */
 const http=require("http"),fs=require("fs"),path=require("path"),crypto=require("crypto");
 const PORT=process.env.PORT||3000;
-const INDEX=fs.readFileSync(path.join(__dirname,"public","index.html"));
+const INDEX_PATH=[path.join(__dirname,"public","index.html"),path.join(__dirname,"index.html")].find(p=>fs.existsSync(p));
+if(!INDEX_PATH)throw new Error("index.html nao encontrado (nem em public/, nem na raiz)");
+const INDEX=fs.readFileSync(INDEX_PATH);
 const sha=s=>crypto.createHash("sha256").update(String(s)).digest("hex");
 const now=()=>Date.now();
 const DEFAULT_SETTINGS={name:"Pizzaria Manjares",notice:"",hours:"Todos os dias, das 18h às 23h",isOpen:true,feeFloriano:500,feeBarao:800,bordaPrice:800,whatsapp:"",logo:null,footerText:"Pizzaria Manjares\nEntrega em Floriano-PI e Barão de Grajaú-MA · Todos os dias, das 18h às 23h\nMonte seu pedido aqui e finalize pelo WhatsApp.",novidadesText:""};
